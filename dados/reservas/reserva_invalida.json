@@ -1,0 +1,10 @@
+{
+  "firstname": "Invalid",
+  "lastname": 12345,
+  "totalprice": "abc",
+  "depositpaid": "yes",
+  "bookingdates": {
+    "checkin": "20-09-2025",
+    "checkout": "25-09-2025"
+  }
+}

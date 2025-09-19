@@ -1,0 +1,576 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.3.2 (Python 3.13.7 on win32)" generated="2025-09-19T17:52:58.204904" rpa="false" schemaversion="5">
+<suite id="s1" name="Testes" source="C:\Users\Dudu\Desktop\test\Robot\RobotFramework\Trabalho Robot\testes">
+<suite id="s1-s1" name="Reservas" source="C:\Users\Dudu\Desktop\test\Robot\RobotFramework\Trabalho Robot\testes\reservas">
+<suite id="s1-s1-s1" name="Crud Reserva" source="C:\Users\Dudu\Desktop\test\Robot\RobotFramework\Trabalho Robot\testes\reservas\crud_reserva.robot">
+<kw name="Criar Sessao" owner="keywords_reservas" type="SETUP">
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2025-09-19T17:52:58.924295" level="INFO">Creating Session using : alias=restful, url=https://restful-booker.herokuapp.com, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>restful</arg>
+<arg>${BASE_URL}</arg>
+<arg>verify=False</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-09-19T17:52:58.923889" elapsed="0.000722"/>
+</kw>
+<status status="PASS" start="2025-09-19T17:52:58.923059" elapsed="0.001699"/>
+</kw>
+<test id="s1-s1-s1-t1" name="Criar Reserva Válida" line="11">
+<kw name="Load Json From File" owner="JSONLibrary">
+<msg time="2025-09-19T17:52:58.926650" level="INFO">${body} = {'firstname': 'Joao', 'lastname': 'Bruno', 'totalprice': 111, 'depositpaid': True, 'bookingdates': {'checkin': '2025-01-01', 'checkout': '2025-01-10'}, 'additionalneeds': 'Breakfast'}</msg>
+<var>${body}</var>
+<arg>C:\\Users\\Dudu\\Desktop\\test\\Robot\\RobotFramework\\Trabalho Robot\\testes\\reservas/../../dados/reservas/reserva_valida.json</arg>
+<doc>Load JSON from file.</doc>
+<status status="PASS" start="2025-09-19T17:52:58.925625" elapsed="0.001098"/>
+</kw>
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2025-09-19T17:52:59.595131" level="INFO">POST Request : url=https://restful-booker.herokuapp.com/booking 
+ path_url=/booking 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Length': '183', 'Content-Type': 'application/json'} 
+ body=b'{"firstname": "Joao", "lastname": "Bruno", "totalprice": 111, "depositpaid": true, "bookingdates": {"checkin": "2025-01-01", "checkout": "2025-01-10"}, "additionalneeds": "Breakfast"}' 
+ </msg>
+<msg time="2025-09-19T17:52:59.595291" level="INFO">POST Response : url=https://restful-booker.herokuapp.com/booking 
+ status=200, reason=OK 
+ headers={'Content-Length': '198', 'Content-Type': 'application/json; charset=utf-8', 'Date': 'Fri, 19 Sep 2025 20:52:56 GMT', 'Etag': 'W/"c6-4rFMI2oo0RDbQt7/mSakBuFUY/U"', 'Nel': '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}', 'Report-To': '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=42c%2F5cYzm6eGHLmqBMWbL1mKkrtkxslCpb97wXgwG%2Bs%3D\\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\\u0026ts=1758315176"}],"max_age":3600}', 'Reporting-Endpoints': 'heroku-nel="https://nel.heroku.com/reports?s=42c%2F5cYzm6eGHLmqBMWbL1mKkrtkxslCpb97wXgwG%2Bs%3D&amp;sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&amp;ts=1758315176"', 'Server': 'Heroku', 'Via': '1.1 heroku-router', 'X-Powered-By': 'Express'} 
+ body={"bookingid":1187,"booking":{"firstname":"Joao","lastname":"Bruno","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2025-01-01","checkout":"2025-01-10"},"additionalneeds":"Breakfast"}} 
+ </msg>
+<msg time="2025-09-19T17:52:59.595395" level="INFO">C:\Users\Dudu\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py:1097: InsecureRequestWarning: Unverified HTTPS request is being made to host 'restful-booker.herokuapp.com'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2025-09-19T17:52:59.596437" level="INFO">${resp} = &lt;Response [200]&gt;</msg>
+<var>${resp}</var>
+<arg>restful</arg>
+<arg>/booking</arg>
+<arg>json=${body}</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2025-09-19T17:52:58.927137" elapsed="0.669401"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2025-09-19T17:52:59.597964" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${resp.status_code}</arg>
+<arg>200</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2025-09-19T17:52:59.596986" elapsed="0.001157"/>
+</kw>
+<kw name="Convert To Dictionary" owner="Collections">
+<msg time="2025-09-19T17:52:59.599506" level="INFO">${json} = {'bookingid': 1187, 'booking': {'firstname': 'Joao', 'lastname': 'Bruno', 'totalprice': 111, 'depositpaid': True, 'bookingdates': {'checkin': '2025-01-01', 'checkout': '2025-01-10'}, 'additionalneeds'...</msg>
+<var>${json}</var>
+<arg>${resp.json()}</arg>
+<doc>Converts the given ``item`` to a Python ``dict`` type.</doc>
+<status status="PASS" start="2025-09-19T17:52:59.598633" elapsed="0.000925"/>
+</kw>
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2025-09-19T17:52:59.601197" level="INFO">${ID_RESERVA} = 1187</msg>
+<arg>${ID_RESERVA}</arg>
+<arg>${json["bookingid"]}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2025-09-19T17:52:59.599996" elapsed="0.001287"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-09-19T17:52:59.601802" level="INFO">ID da reserva criada: 1187</msg>
+<arg>ID da reserva criada: ${ID_RESERVA}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-09-19T17:52:59.601604" elapsed="0.000256"/>
+</kw>
+<status status="PASS" start="2025-09-19T17:52:58.924866" elapsed="0.677221"/>
+</test>
+<test id="s1-s1-s1-t2" name="Criar Reserva Invalida" line="19">
+<kw name="Load Json From File" owner="JSONLibrary">
+<msg time="2025-09-19T17:52:59.603764" level="INFO">${dados} = {'firstname': 'Invalid', 'lastname': 12345, 'totalprice': 'abc', 'depositpaid': 'yes', 'bookingdates': {'checkin': '20-09-2025', 'checkout': '25-09-2025'}}</msg>
+<var>${dados}</var>
+<arg>${EXECDIR}/dados/reservas/reserva_invalida.json</arg>
+<doc>Load JSON from file.</doc>
+<status status="PASS" start="2025-09-19T17:52:59.603095" elapsed="0.000717"/>
+</kw>
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2025-09-19T17:52:59.758899" level="INFO">POST Request : url=https://restful-booker.herokuapp.com/booking 
+ path_url=/booking 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Length': '155', 'Content-Type': 'application/json'} 
+ body=b'{"firstname": "Invalid", "lastname": 12345, "totalprice": "abc", "depositpaid": "yes", "bookingdates": {"checkin": "20-09-2025", "checkout": "25-09-2025"}}' 
+ </msg>
+<msg time="2025-09-19T17:52:59.759035" level="INFO">POST Response : url=https://restful-booker.herokuapp.com/booking 
+ status=500, reason=Internal Server Error 
+ headers={'Content-Length': '21', 'Content-Type': 'text/plain; charset=utf-8', 'Date': 'Fri, 19 Sep 2025 20:52:57 GMT', 'Etag': 'W/"15-/6VXivhc2MKdLfIkLcUE47K6aH0"', 'Nel': '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}', 'Report-To': '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=KYBcgDOykOJGHj8DR7jEljYj341n33Lm%2FK0vP4WZydE%3D\\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\\u0026ts=1758315177"}],"max_age":3600}', 'Reporting-Endpoints': 'heroku-nel="https://nel.heroku.com/reports?s=KYBcgDOykOJGHj8DR7jEljYj341n33Lm%2FK0vP4WZydE%3D&amp;sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&amp;ts=1758315177"', 'Server': 'Heroku', 'Via': '1.1 heroku-router', 'X-Powered-By': 'Express'} 
+ body=Internal Server Error 
+ </msg>
+<msg time="2025-09-19T17:52:59.759149" level="INFO">C:\Users\Dudu\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py:1097: InsecureRequestWarning: Unverified HTTPS request is being made to host 'restful-booker.herokuapp.com'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2025-09-19T17:52:59.760062" level="INFO">${resp} = &lt;Response [500]&gt;</msg>
+<var>${resp}</var>
+<arg>restful</arg>
+<arg>/booking</arg>
+<arg>json=${dados}</arg>
+<arg>expected_status=500</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2025-09-19T17:52:59.604092" elapsed="0.156067"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2025-09-19T17:52:59.761018" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${resp.status_code}</arg>
+<arg>500</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2025-09-19T17:52:59.760513" elapsed="0.000578"/>
+</kw>
+<status status="PASS" start="2025-09-19T17:52:59.602637" elapsed="0.158682"/>
+</test>
+<test id="s1-s1-s1-t3" name="Listar Todas As Reservas" line="24">
+<kw name="Listar Reservas" owner="keywords_reservas">
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2025-09-19T17:52:59.918663" level="INFO">GET Request : url=https://restful-booker.herokuapp.com/booking 
+ path_url=/booking 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive'} 
+ body=None 
+ </msg>
+<msg time="2025-09-19T17:52:59.918779" level="INFO">GET Response : url=https://restful-booker.herokuapp.com/booking 
+ status=200, reason=OK 
+ headers={'Content-Length': '14904', 'Content-Type': 'application/json; charset=utf-8', 'Date': 'Fri, 19 Sep 2025 20:52:57 GMT', 'Etag': 'W/"3a38-NvWtkvaEWf0ZBlTu1Jtd/AMtThU"', 'Nel': '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}', 'Report-To': '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=KYBcgDOykOJGHj8DR7jEljYj341n33Lm%2FK0vP4WZydE%3D\\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\\u0026ts=1758315177"}],"max_age":3600}', 'Reporting-Endpoints': 'heroku-nel="https://nel.heroku.com/reports?s=KYBcgDOykOJGHj8DR7jEljYj341n33Lm%2FK0vP4WZydE%3D&amp;sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&amp;ts=1758315177"', 'Server': 'Heroku', 'Via': '1.1 heroku-router', 'X-Powered-By': 'Express'} 
+ body=[{"bookingid":260},{"bookingid":523},{"bookingid":742},{"bookingid":968},{"bookingid":72},{"bookingid":867},{"bookingid":262},{"bookingid":445},{"bookingid":319},{"bookingid":130},{"bookingid":1013},{"bookingid":299},{"bookingid":1145},{"bookingid":731},{"bookingid":1073},{"bookingid":267},{"bookingid":1174},{"bookingid":336},{"bookingid":828},{"bookingid":277},{"bookingid":984},{"bookingid":1129},{"bookingid":110},{"bookingid":934},{"bookingid":977},{"bookingid":706},{"bookingid":1131},{"bookingid":168},{"bookingid":390},{"bookingid":268},{"bookingid":1185},{"bookingid":330},{"bookingid":209},{"bookingid":898},{"bookingid":134},{"bookingid":314},{"bookingid":484},{"bookingid":697},{"bookingid":713},{"bookingid":36},{"bookingid":276},{"bookingid":444},{"bookingid":1119},{"bookingid":1079},{"bookingid":57},{"bookingid":191},{"bookingid":1067},{"bookingid":930},{"bookingid":461},{"bookingid":1103},{"bookingid":204},{"bookingid":781},{"bookingid":401},{"bookingid":429},{"bookingid":469},{"bookingid":939},{"bookingid":245},{"bookingid":316},{"bookingid":94},{"bookingid":822},{"bookingid":1105},{"bookingid":1155},{"bookingid":549},{"bookingid":981},{"bookingid":1102},{"bookingid":702},{"bookingid":1140},{"bookingid":1127},{"bookingid":284},{"bookingid":75},{"bookingid":1146},{"bookingid":1017},{"bookingid":146},{"bookingid":601},{"bookingid":86},{"bookingid":559},{"bookingid":823},{"bookingid":42},{"bookingid":62},{"bookingid":480},{"bookingid":625},{"bookingid":959},{"bookingid":530},{"bookingid":1154},{"bookingid":534},{"bookingid":166},{"bookingid":1115},{"bookingid":437},{"bookingid":490},{"bookingid":125},{"bookingid":447},{"bookingid":501},{"bookingid":641},{"bookingid":540},{"bookingid":575},{"bookingid":126},{"bookingid":1032},{"bookingid":216},{"bookingid":887},{"bookingid":249},{"bookingid":1003},{"bookingid":1058},{"bookingid":211},{"bookingid":783},{"bookingid":325},{"bookingid":883},{"bookingid":632},{"bookingid":1139},{"bookingid":463},{"bookingid":451},{"bookingid":647},{"bookingid":631},{"bookingid":546},{"bookingid":749},{"bookingid":548},{"bookingid":220},{"bookingid":991},{"bookingid":627},{"bookingid":592},{"bookingid":371},{"bookingid":1171},{"bookingid":225},{"bookingid":779},{"bookingid":270},{"bookingid":114},{"bookingid":820},{"bookingid":1048},{"bookingid":1035},{"bookingid":425},{"bookingid":1159},{"bookingid":200},{"bookingid":324},{"bookingid":701},{"bookingid":363},{"bookingid":19},{"bookingid":207},{"bookingid":975},{"bookingid":65},{"bookingid":857},{"bookingid":21},{"bookingid":367},{"bookingid":393},{"bookingid":788},{"bookingid":196},{"bookingid":620},{"bookingid":653},{"bookingid":973},{"bookingid":201},{"bookingid":554},{"bookingid":226},{"bookingid":628},{"bookingid":970},{"bookingid":1068},{"bookingid":886},{"bookingid":1},{"bookingid":766},{"bookingid":756},{"bookingid":879},{"bookingid":4},{"bookingid":210},{"bookingid":690},{"bookingid":346},{"bookingid":754},{"bookingid":483},{"bookingid":854},{"bookingid":774},{"bookingid":52},{"bookingid":1148},{"bookingid":553},{"bookingid":164},{"bookingid":509},{"bookingid":479},{"bookingid":263},{"bookingid":73},{"bookingid":685},{"bookingid":212},{"bookingid":51},{"bookingid":98},{"bookingid":595},{"bookingid":855},{"bookingid":953},{"bookingid":18},{"bookingid":507},{"bookingid":1172},{"bookingid":338},{"bookingid":634},{"bookingid":673},{"bookingid":936},{"bookingid":893},{"bookingid":1179},{"bookingid":93},{"bookingid":296},{"bookingid":40},{"bookingid":908},{"bookingid":1098},{"bookingid":452},{"bookingid":50},{"bookingid":194},{"bookingid":1165},{"bookingid":1086},{"bookingid":301},{"bookingid":1022},{"bookingid":585},{"bookingid":231},{"bookingid":20},{"bookingid":1020},{"bookingid":924},{"bookingid":274},{"bookingid":914},{"bookingid":396},{"bookingid":465},{"bookingid":870},{"bookingid":459},{"bookingid":315},{"bookingid":344},{"bookingid":3},{"bookingid":1106},{"bookingid":29},{"bookingid":1044},{"bookingid":380},{"bookingid":450},{"bookingid":158},{"bookingid":286},{"bookingid":536},{"bookingid":802},{"bookingid":593},{"bookingid":815},{"bookingid":170},{"bookingid":737},{"bookingid":228},{"bookingid":600},{"bookingid":717},{"bookingid":122},{"bookingid":838},{"bookingid":34},{"bookingid":932},{"bookingid":1096},{"bookingid":912},{"bookingid":614},{"bookingid":339},{"bookingid":101},{"bookingid":640},{"bookingid":574},{"bookingid":517},{"bookingid":695},{"bookingid":1144},{"bookingid":1135},{"bookingid":767},{"bookingid":159},{"bookingid":1027},{"bookingid":460},{"bookingid":248},{"bookingid":966},{"bookingid":47},{"bookingid":359},{"bookingid":328},{"bookingid":840},{"bookingid":440},{"bookingid":1092},{"bookingid":464},{"bookingid":978},{"bookingid":607},{"bookingid":394},{"bookingid":915},{"bookingid":851},{"bookingid":15},{"bookingid":807},{"bookingid":543},{"bookingid":150},{"bookingid":498},{"bookingid":902},{"bookingid":675},{"bookingid":1066},{"bookingid":432},{"bookingid":361},{"bookingid":621},{"bookingid":963},{"bookingid":1018},{"bookingid":413},{"bookingid":681},{"bookingid":360},{"bookingid":1187},{"bookingid":8},{"bookingid":827},{"bookingid":565},{"bookingid":127},{"bookingid":389},{"bookingid":568},{"bookingid":303},{"bookingid":1122},{"bookingid":581},{"bookingid":636},{"bookingid":142},{"bookingid":894},{"bookingid":281},{"bookingid":995},{"bookingid":618},{"bookingid":362},{"bookingid":668},{"bookingid":1012},{"bookingid":680},{"bookingid":44},{"bookingid":456},{"bookingid":792},{"bookingid":1041},{"bookingid":1085},{"bookingid":598},{"bookingid":525},{"bookingid":311},{"bookingid":955},{"bookingid":696},{"bookingid":23},{"bookingid":587},{"bookingid":960},{"bookingid":573},{"bookingid":407},{"bookingid":1138},{"bookingid":875},{"bookingid":859},{"bookingid":345},{"bookingid":1151},{"bookingid":87},{"bookingid":342},{"bookingid":391},{"bookingid":682},{"bookingid":1025},{"bookingid":638},{"bookingid":406},{"bookingid":347},{"bookingid":489},{"bookingid":1166},{"bookingid":776},{"bookingid":106},{"bookingid":478},{"bookingid":333},{"bookingid":1065},{"bookingid":431},{"bookingid":872},{"bookingid":818},{"bookingid":644},{"bookingid":730},{"bookingid":64},{"bookingid":657},{"bookingid":769},{"bookingid":699},{"bookingid":160},{"bookingid":834},{"bookingid":1173},{"bookingid":1001},{"bookingid":1000},{"bookingid":703},{"bookingid":745},{"bookingid":901},{"bookingid":442},{"bookingid":715},{"bookingid":453},{"bookingid":1063},{"bookingid":354},{"bookingid":597},{"bookingid":271},{"bookingid":615},{"bookingid":829},{"bookingid":67},{"bookingid":738},{"bookingid":762},{"bookingid":180},{"bookingid":6},{"bookingid":185},{"bookingid":232},{"bookingid":1126},{"bookingid":563},{"bookingid":547},{"bookingid":997},{"bookingid":1074},{"bookingid":515},{"bookingid":1029},{"bookingid":768},{"bookingid":669},{"bookingid":31},{"bookingid":951},{"bookingid":891},{"bookingid":616},{"bookingid":956},{"bookingid":612},{"bookingid":141},{"bookingid":777},{"bookingid":117},{"bookingid":1168},{"bookingid":12},{"bookingid":882},{"bookingid":726},{"bookingid":179},{"bookingid":544},{"bookingid":558},{"bookingid":744},{"bookingid":794},{"bookingid":2},{"bookingid":13},{"bookingid":418},{"bookingid":470},{"bookingid":282},{"bookingid":524},{"bookingid":903},{"bookingid":206},{"bookingid":619},{"bookingid":1093},{"bookingid":519},{"bookingid":805},{"bookingid":244},{"bookingid":5},{"bookingid":771},{"bookingid":686},{"bookingid":918},{"bookingid":54},{"bookingid":1136},{"bookingid":1080},{"bookingid":449},{"bookingid":366},{"bookingid":375},{"bookingid":419},{"bookingid":306},{"bookingid":291},{"bookingid":264},{"bookingid":748},{"bookingid":53},{"bookingid":422},{"bookingid":579},{"bookingid":123},{"bookingid":162},{"bookingid":812},{"bookingid":937},{"bookingid":643},{"bookingid":1132},{"bookingid":985},{"bookingid":288},{"bookingid":186},{"bookingid":175},{"bookingid":355},{"bookingid":16},{"bookingid":873},{"bookingid":910},{"bookingid":109},{"bookingid":66},{"bookingid":988},{"bookingid":1113},{"bookingid":383},{"bookingid":761},{"bookingid":92},{"bookingid":1110},{"bookingid":992},{"bookingid":377},{"bookingid":913},{"bookingid":49},{"bookingid":39},{"bookingid":1087},{"bookingid":852},{"bookingid":724},{"bookingid":113},{"bookingid":1072},{"bookingid":734},{"bookingid":866},{"bookingid":1024},{"bookingid":438},{"bookingid":384},{"bookingid":255},{"bookingid":860},{"bookingid":1180},{"bookingid":1015},{"bookingid":1161},{"bookingid":1178},{"bookingid":177},{"bookingid":472},{"bookingid":89},{"bookingid":189},{"bookingid":37},{"bookingid":83},{"bookingid":496},{"bookingid":356},{"bookingid":661},{"bookingid":1162},{"bookingid":132},{"bookingid":84},{"bookingid":1009},{"bookingid":1057},{"bookingid":45},{"bookingid":502},{"bookingid":133},{"bookingid":801},{"bookingid":813},{"bookingid":348},{"bookingid":994},{"bookingid":238},{"bookingid":704},{"bookingid":293},{"bookingid":1039},{"bookingid":24},{"bookingid":885},{"bookingid":105},{"bookingid":710},{"bookingid":907},{"bookingid":528},{"bookingid":10},{"bookingid":722},{"bookingid":671},{"bookingid":102},{"bookingid":115},{"bookingid":486},{"bookingid":77},{"bookingid":1097},{"bookingid":340},{"bookingid":514},{"bookingid":416},{"bookingid":537},{"bookingid":606},{"bookingid":221},{"bookingid":629},{"bookingid":806},{"bookingid":654},{"bookingid":684},{"bookingid":257},{"bookingid":1052},{"bookingid":567},{"bookingid":835},{"bookingid":28},{"bookingid":531},{"bookingid":952},{"bookingid":964},{"bookingid":474},{"bookingid":878},{"bookingid":677},{"bookingid":27},{"bookingid":61},{"bookingid":1081},{"bookingid":353},{"bookingid":1125},{"bookingid":279},{"bookingid":651},{"bookingid":735},{"bookingid":404},{"bookingid":199},{"bookingid":410},{"bookingid":446},{"bookingid":224},{"bookingid":33},{"bookingid":725},{"bookingid":218},{"bookingid":182},{"bookingid":1186},{"bookingid":96},{"bookingid":780},{"bookingid":1167},{"bookingid":372},{"bookingid":439},{"bookingid":990},{"book... (set the log level to DEBUG or TRACE to see the full content) 
+ </msg>
+<msg time="2025-09-19T17:52:59.919097" level="INFO">C:\Users\Dudu\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py:1097: InsecureRequestWarning: Unverified HTTPS request is being made to host 'restful-booker.herokuapp.com'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2025-09-19T17:52:59.919585" level="INFO">${resp} = &lt;Response [200]&gt;</msg>
+<var>${resp}</var>
+<arg>restful</arg>
+<arg>/booking</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2025-09-19T17:52:59.763106" elapsed="0.156552"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2025-09-19T17:52:59.920754" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${resp.status_code}</arg>
+<arg>200</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2025-09-19T17:52:59.919929" elapsed="0.000946"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-09-19T17:52:59.922994" level="INFO">${lista} = [{'bookingid': 260}, {'bookingid': 523}, {'bookingid': 742}, {'bookingid': 968}, {'bookingid': 72}, {'bookingid': 867}, {'bookingid': 262}, {'bookingid': 445}, {'bookingid': 319}, {'bookingid': 130}, ...</msg>
+<var>${lista}</var>
+<arg>${resp.json()}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-09-19T17:52:59.921108" elapsed="0.001946"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-09-19T17:52:59.923773" level="INFO">[{'bookingid': 260}, {'bookingid': 523}, {'bookingid': 742}, {'bookingid': 968}, {'bookingid': 72}, {'bookingid': 867}, {'bookingid': 262}, {'bookingid': 445}, {'bookingid': 319}, {'bookingid': 130}, {'bookingid': 1013}, {'bookingid': 299}, {'bookingid': 1145}, {'bookingid': 731}, {'bookingid': 1073}, {'bookingid': 267}, {'bookingid': 1174}, {'bookingid': 336}, {'bookingid': 828}, {'bookingid': 277}, {'bookingid': 984}, {'bookingid': 1129}, {'bookingid': 110}, {'bookingid': 934}, {'bookingid': 977}, {'bookingid': 706}, {'bookingid': 1131}, {'bookingid': 168}, {'bookingid': 390}, {'bookingid': 268}, {'bookingid': 1185}, {'bookingid': 330}, {'bookingid': 209}, {'bookingid': 898}, {'bookingid': 134}, {'bookingid': 314}, {'bookingid': 484}, {'bookingid': 697}, {'bookingid': 713}, {'bookingid': 36}, {'bookingid': 276}, {'bookingid': 444}, {'bookingid': 1119}, {'bookingid': 1079}, {'bookingid': 57}, {'bookingid': 191}, {'bookingid': 1067}, {'bookingid': 930}, {'bookingid': 461}, {'bookingid': 1103}, {'bookingid': 204}, {'bookingid': 781}, {'bookingid': 401}, {'bookingid': 429}, {'bookingid': 469}, {'bookingid': 939}, {'bookingid': 245}, {'bookingid': 316}, {'bookingid': 94}, {'bookingid': 822}, {'bookingid': 1105}, {'bookingid': 1155}, {'bookingid': 549}, {'bookingid': 981}, {'bookingid': 1102}, {'bookingid': 702}, {'bookingid': 1140}, {'bookingid': 1127}, {'bookingid': 284}, {'bookingid': 75}, {'bookingid': 1146}, {'bookingid': 1017}, {'bookingid': 146}, {'bookingid': 601}, {'bookingid': 86}, {'bookingid': 559}, {'bookingid': 823}, {'bookingid': 42}, {'bookingid': 62}, {'bookingid': 480}, {'bookingid': 625}, {'bookingid': 959}, {'bookingid': 530}, {'bookingid': 1154}, {'bookingid': 534}, {'bookingid': 166}, {'bookingid': 1115}, {'bookingid': 437}, {'bookingid': 490}, {'bookingid': 125}, {'bookingid': 447}, {'bookingid': 501}, {'bookingid': 641}, {'bookingid': 540}, {'bookingid': 575}, {'bookingid': 126}, {'bookingid': 1032}, {'bookingid': 216}, {'bookingid': 887}, {'bookingid': 249}, {'bookingid': 1003}, {'bookingid': 1058}, {'bookingid': 211}, {'bookingid': 783}, {'bookingid': 325}, {'bookingid': 883}, {'bookingid': 632}, {'bookingid': 1139}, {'bookingid': 463}, {'bookingid': 451}, {'bookingid': 647}, {'bookingid': 631}, {'bookingid': 546}, {'bookingid': 749}, {'bookingid': 548}, {'bookingid': 220}, {'bookingid': 991}, {'bookingid': 627}, {'bookingid': 592}, {'bookingid': 371}, {'bookingid': 1171}, {'bookingid': 225}, {'bookingid': 779}, {'bookingid': 270}, {'bookingid': 114}, {'bookingid': 820}, {'bookingid': 1048}, {'bookingid': 1035}, {'bookingid': 425}, {'bookingid': 1159}, {'bookingid': 200}, {'bookingid': 324}, {'bookingid': 701}, {'bookingid': 363}, {'bookingid': 19}, {'bookingid': 207}, {'bookingid': 975}, {'bookingid': 65}, {'bookingid': 857}, {'bookingid': 21}, {'bookingid': 367}, {'bookingid': 393}, {'bookingid': 788}, {'bookingid': 196}, {'bookingid': 620}, {'bookingid': 653}, {'bookingid': 973}, {'bookingid': 201}, {'bookingid': 554}, {'bookingid': 226}, {'bookingid': 628}, {'bookingid': 970}, {'bookingid': 1068}, {'bookingid': 886}, {'bookingid': 1}, {'bookingid': 766}, {'bookingid': 756}, {'bookingid': 879}, {'bookingid': 4}, {'bookingid': 210}, {'bookingid': 690}, {'bookingid': 346}, {'bookingid': 754}, {'bookingid': 483}, {'bookingid': 854}, {'bookingid': 774}, {'bookingid': 52}, {'bookingid': 1148}, {'bookingid': 553}, {'bookingid': 164}, {'bookingid': 509}, {'bookingid': 479}, {'bookingid': 263}, {'bookingid': 73}, {'bookingid': 685}, {'bookingid': 212}, {'bookingid': 51}, {'bookingid': 98}, {'bookingid': 595}, {'bookingid': 855}, {'bookingid': 953}, {'bookingid': 18}, {'bookingid': 507}, {'bookingid': 1172}, {'bookingid': 338}, {'bookingid': 634}, {'bookingid': 673}, {'bookingid': 936}, {'bookingid': 893}, {'bookingid': 1179}, {'bookingid': 93}, {'bookingid': 296}, {'bookingid': 40}, {'bookingid': 908}, {'bookingid': 1098}, {'bookingid': 452}, {'bookingid': 50}, {'bookingid': 194}, {'bookingid': 1165}, {'bookingid': 1086}, {'bookingid': 301}, {'bookingid': 1022}, {'bookingid': 585}, {'bookingid': 231}, {'bookingid': 20}, {'bookingid': 1020}, {'bookingid': 924}, {'bookingid': 274}, {'bookingid': 914}, {'bookingid': 396}, {'bookingid': 465}, {'bookingid': 870}, {'bookingid': 459}, {'bookingid': 315}, {'bookingid': 344}, {'bookingid': 3}, {'bookingid': 1106}, {'bookingid': 29}, {'bookingid': 1044}, {'bookingid': 380}, {'bookingid': 450}, {'bookingid': 158}, {'bookingid': 286}, {'bookingid': 536}, {'bookingid': 802}, {'bookingid': 593}, {'bookingid': 815}, {'bookingid': 170}, {'bookingid': 737}, {'bookingid': 228}, {'bookingid': 600}, {'bookingid': 717}, {'bookingid': 122}, {'bookingid': 838}, {'bookingid': 34}, {'bookingid': 932}, {'bookingid': 1096}, {'bookingid': 912}, {'bookingid': 614}, {'bookingid': 339}, {'bookingid': 101}, {'bookingid': 640}, {'bookingid': 574}, {'bookingid': 517}, {'bookingid': 695}, {'bookingid': 1144}, {'bookingid': 1135}, {'bookingid': 767}, {'bookingid': 159}, {'bookingid': 1027}, {'bookingid': 460}, {'bookingid': 248}, {'bookingid': 966}, {'bookingid': 47}, {'bookingid': 359}, {'bookingid': 328}, {'bookingid': 840}, {'bookingid': 440}, {'bookingid': 1092}, {'bookingid': 464}, {'bookingid': 978}, {'bookingid': 607}, {'bookingid': 394}, {'bookingid': 915}, {'bookingid': 851}, {'bookingid': 15}, {'bookingid': 807}, {'bookingid': 543}, {'bookingid': 150}, {'bookingid': 498}, {'bookingid': 902}, {'bookingid': 675}, {'bookingid': 1066}, {'bookingid': 432}, {'bookingid': 361}, {'bookingid': 621}, {'bookingid': 963}, {'bookingid': 1018}, {'bookingid': 413}, {'bookingid': 681}, {'bookingid': 360}, {'bookingid': 1187}, {'bookingid': 8}, {'bookingid': 827}, {'bookingid': 565}, {'bookingid': 127}, {'bookingid': 389}, {'bookingid': 568}, {'bookingid': 303}, {'bookingid': 1122}, {'bookingid': 581}, {'bookingid': 636}, {'bookingid': 142}, {'bookingid': 894}, {'bookingid': 281}, {'bookingid': 995}, {'bookingid': 618}, {'bookingid': 362}, {'bookingid': 668}, {'bookingid': 1012}, {'bookingid': 680}, {'bookingid': 44}, {'bookingid': 456}, {'bookingid': 792}, {'bookingid': 1041}, {'bookingid': 1085}, {'bookingid': 598}, {'bookingid': 525}, {'bookingid': 311}, {'bookingid': 955}, {'bookingid': 696}, {'bookingid': 23}, {'bookingid': 587}, {'bookingid': 960}, {'bookingid': 573}, {'bookingid': 407}, {'bookingid': 1138}, {'bookingid': 875}, {'bookingid': 859}, {'bookingid': 345}, {'bookingid': 1151}, {'bookingid': 87}, {'bookingid': 342}, {'bookingid': 391}, {'bookingid': 682}, {'bookingid': 1025}, {'bookingid': 638}, {'bookingid': 406}, {'bookingid': 347}, {'bookingid': 489}, {'bookingid': 1166}, {'bookingid': 776}, {'bookingid': 106}, {'bookingid': 478}, {'bookingid': 333}, {'bookingid': 1065}, {'bookingid': 431}, {'bookingid': 872}, {'bookingid': 818}, {'bookingid': 644}, {'bookingid': 730}, {'bookingid': 64}, {'bookingid': 657}, {'bookingid': 769}, {'bookingid': 699}, {'bookingid': 160}, {'bookingid': 834}, {'bookingid': 1173}, {'bookingid': 1001}, {'bookingid': 1000}, {'bookingid': 703}, {'bookingid': 745}, {'bookingid': 901}, {'bookingid': 442}, {'bookingid': 715}, {'bookingid': 453}, {'bookingid': 1063}, {'bookingid': 354}, {'bookingid': 597}, {'bookingid': 271}, {'bookingid': 615}, {'bookingid': 829}, {'bookingid': 67}, {'bookingid': 738}, {'bookingid': 762}, {'bookingid': 180}, {'bookingid': 6}, {'bookingid': 185}, {'bookingid': 232}, {'bookingid': 1126}, {'bookingid': 563}, {'bookingid': 547}, {'bookingid': 997}, {'bookingid': 1074}, {'bookingid': 515}, {'bookingid': 1029}, {'bookingid': 768}, {'bookingid': 669}, {'bookingid': 31}, {'bookingid': 951}, {'bookingid': 891}, {'bookingid': 616}, {'bookingid': 956}, {'bookingid': 612}, {'bookingid': 141}, {'bookingid': 777}, {'bookingid': 117}, {'bookingid': 1168}, {'bookingid': 12}, {'bookingid': 882}, {'bookingid': 726}, {'bookingid': 179}, {'bookingid': 544}, {'bookingid': 558}, {'bookingid': 744}, {'bookingid': 794}, {'bookingid': 2}, {'bookingid': 13}, {'bookingid': 418}, {'bookingid': 470}, {'bookingid': 282}, {'bookingid': 524}, {'bookingid': 903}, {'bookingid': 206}, {'bookingid': 619}, {'bookingid': 1093}, {'bookingid': 519}, {'bookingid': 805}, {'bookingid': 244}, {'bookingid': 5}, {'bookingid': 771}, {'bookingid': 686}, {'bookingid': 918}, {'bookingid': 54}, {'bookingid': 1136}, {'bookingid': 1080}, {'bookingid': 449}, {'bookingid': 366}, {'bookingid': 375}, {'bookingid': 419}, {'bookingid': 306}, {'bookingid': 291}, {'bookingid': 264}, {'bookingid': 748}, {'bookingid': 53}, {'bookingid': 422}, {'bookingid': 579}, {'bookingid': 123}, {'bookingid': 162}, {'bookingid': 812}, {'bookingid': 937}, {'bookingid': 643}, {'bookingid': 1132}, {'bookingid': 985}, {'bookingid': 288}, {'bookingid': 186}, {'bookingid': 175}, {'bookingid': 355}, {'bookingid': 16}, {'bookingid': 873}, {'bookingid': 910}, {'bookingid': 109}, {'bookingid': 66}, {'bookingid': 988}, {'bookingid': 1113}, {'bookingid': 383}, {'bookingid': 761}, {'bookingid': 92}, {'bookingid': 1110}, {'bookingid': 992}, {'bookingid': 377}, {'bookingid': 913}, {'bookingid': 49}, {'bookingid': 39}, {'bookingid': 1087}, {'bookingid': 852}, {'bookingid': 724}, {'bookingid': 113}, {'bookingid': 1072}, {'bookingid': 734}, {'bookingid': 866}, {'bookingid': 1024}, {'bookingid': 438}, {'bookingid': 384}, {'bookingid': 255}, {'bookingid': 860}, {'bookingid': 1180}, {'bookingid': 1015}, {'bookingid': 1161}, {'bookingid': 1178}, {'bookingid': 177}, {'bookingid': 472}, {'bookingid': 89}, {'bookingid': 189}, {'bookingid': 37}, {'bookingid': 83}, {'bookingid': 496}, {'bookingid': 356}, {'bookingid': 661}, {'bookingid': 1162}, {'bookingid': 132}, {'bookingid': 84}, {'bookingid': 1009}, {'bookingid': 1057}, {'bookingid': 45}, {'bookingid': 502}, {'bookingid': 133}, {'bookingid': 801}, {'bookingid': 813}, {'bookingid': 348}, {'bookingid': 994}, {'bookingid': 238}, {'bookingid': 704}, {'bookingid': 293}, {'bookingid': 1039}, {'bookingid': 24}, {'bookingid': 885}, {'bookingid': 105}, {'bookingid': 710}, {'bookingid': 907}, {'bookingid': 528}, {'bookingid': 10}, {'bookingid': 722}, {'bookingid': 671}, {'bookingid': 102}, {'bookingid': 115}, {'bookingid': 486}, {'bookingid': 77}, {'bookingid': 1097}, {'bookingid': 340}, {'bookingid': 514}, {'bookingid': 416}, {'bookingid': 537}, {'bookingid': 606}, {'bookingid': 221}, {'bookingid': 629}, {'bookingid': 806}, {'bookingid': 654}, {'bookingid': 684}, {'bookingid': 257}, {'bookingid': 1052}, {'bookingid': 567}, {'bookingid': 835}, {'bookingid': 28}, {'bookingid': 531}, {'bookingid': 952}, {'bookingid': 964}, {'bookingid': 474}, {'bookingid': 878}, {'bookingid': 677}, {'bookingid': 27}, {'bookingid': 61}, {'bookingid': 1081}, {'bookingid': 353}, {'bookingid': 1125}, {'bookingid': 279}, {'bookingid': 651}, {'bookingid': 735}, {'bookingid': 404}, {'bookingid': 199}, {'bookingid': 410}, {'bookingid': 446}, {'bookingid': 224}, {'bookingid': 33}, {'bookingid': 725}, {'bookingid': 218}, {'bookingid': 182}, {'bookingid': 1186}, {'bookingid': 96}, {'bookingid': 780}, {'bookingid': 1167}, {'bookingid': 372}, {'bookingid': 439}, {'bookingid': 990}, {'bookingid': 468}, {'bookingid': 35}, {'bookingid': 56}, {'bookingid': 148}, {'bookingid': 411}, {'bookingid': 940}, {'bookingid': 864}, {'bookingid': 921}, {'bookingid': 1124}, {'bookingid': 1051}, {'bookingid': 784}, {'bookingid': 871}, {'bookingid': 17}, {'bookingid': 254}, {'bookingid': 925}, {'bookingid': 400}, {'bookingid': 920}, {'bookingid': 236}, {'bookingid': 679}, {'bookingid': 1090}, {'bookingid': 874}, {'bookingid': 22}, {'bookingid': 849}, {'bookingid': 1019}, {'bookingid': 195}, {'bookingid': 369}, {'bookingid': 800}, {'bookingid': 1056}, {'bookingid': 108}, {'bookingid': 11}, {'bookingid': 897}, {'bookingid': 919}, {'bookingid': 374}, {'bookingid': 786}, {'bookingid': 791}, {'bookingid': 60}, {'bookingid': 947}, {'bookingid': 712}, {'bookingid': 81}, {'bookingid': 1047}, {'bookingid': 522}, {'bookingid': 569}, {'bookingid': 308}, {'bookingid': 589}, {'bookingid': 608}, {'bookingid': 946}, {'bookingid': 552}, {'bookingid': 237}, {'bookingid': 808}, {'bookingid': 387}, {'bookingid': 144}, {'bookingid': 285}, {'bookingid': 491}, {'bookingid': 649}, {'bookingid': 659}, {'bookingid': 417}, {'bookingid': 868}, {'bookingid': 1099}, {'bookingid': 1037}, {'bookingid': 938}, {'bookingid': 846}, {'bookingid': 300}, {'bookingid': 1183}, {'bookingid': 58}, {'bookingid': 1038}, {'bookingid': 318}, {'bookingid': 78}, {'bookingid': 399}, {'bookingid': 188}, {'bookingid': 1010}, {'bookingid': 63}, {'bookingid': 1091}, {'bookingid': 251}, {'bookingid': 1109}, {'bookingid': 1121}, {'bookingid': 555}, {'bookingid': 847}, {'bookingid': 533}, {'bookingid': 120}, {'bookingid': 789}, {'bookingid': 906}, {'bookingid': 74}, {'bookingid': 1005}, {'bookingid': 70}, {'bookingid': 215}, {'bookingid': 1160}, {'bookingid': 611}, {'bookingid': 365}, {'bookingid': 755}, {'bookingid': 477}, {'bookingid': 763}, {'bookingid': 174}, {'bookingid': 833}, {'bookingid': 90}, {'bookingid': 694}, {'bookingid': 475}, {'bookingid': 350}, {'bookingid': 332}, {'bookingid': 591}, {'bookingid': 599}, {'bookingid': 424}, {'bookingid': 535}, {'bookingid': 892}, {'bookingid': 178}, {'bookingid': 95}, {'bookingid': 9}, {'bookingid': 751}, {'bookingid': 321}, {'bookingid': 707}, {'bookingid': 1177}, {'bookingid': 1107}, {'bookingid': 103}, {'bookingid': 727}, {'bookingid': 796}, {'bookingid': 80}, {'bookingid': 25}, {'bookingid': 757}, {'bookingid': 294}, {'bookingid': 290}, {'bookingid': 560}, {'bookingid': 137}, {'bookingid': 667}, {'bookingid': 46}, {'bookingid': 967}, {'bookingid': 38}, {'bookingid': 68}, {'bookingid': 154}, {'bookingid': 941}, {'bookingid': 656}, {'bookingid': 71}, {'bookingid': 430}, {'bookingid': 165}, {'bookingid': 508}, {'bookingid': 1036}, {'bookingid': 541}, {'bookingid': 832}, {'bookingid': 202}, {'bookingid': 495}, {'bookingid': 773}, {'bookingid': 1104}, {'bookingid': 1062}, {'bookingid': 662}, {'bookingid': 691}, {'bookingid': 256}, {'bookingid': 1069}, {'bookingid': 799}, {'bookingid': 243}, {'bookingid': 14}, {'bookingid': 583}, {'bookingid': 821}, {'bookingid': 143}, {'bookingid': 376}, {'bookingid': 816}, {'bookingid': 982}, {'bookingid': 948}, {'bookingid': 138}, {'bookingid': 280}, {'bookingid': 197}, {'bookingid': 1130}, {'bookingid': 841}, {'bookingid': 457}, {'bookingid': 665}, {'bookingid': 309}, {'bookingid': 716}, {'bookingid': 862}, {'bookingid': 971}, {'bookingid': 1149}, {'bookingid': 562}, {'bookingid': 945}, {'bookingid': 295}, {'bookingid': 931}, {'bookingid': 327}, {'bookingid': 273}, {'bookingid': 153}, {'bookingid': 111}, {'bookingid': 1184}, {'bookingid': 398}, {'bookingid': 998}, {'bookingid': 811}, {'bookingid': 1007}, {'bookingid': 405}, {'bookingid': 219}, {'bookingid': 334}, {'bookingid': 1118}, {'bookingid': 957}, {'bookingid': 1116}, {'bookingid': 261}, {'bookingid': 708}, {'bookingid': 610}, {'bookingid': 1045}, {'bookingid': 1053}, {'bookingid': 152}, {'bookingid': 586}, {'bookingid': 689}, {'bookingid': 787}, {'bookingid': 633}, {'bookingid': 230}, {'bookingid': 861}, {'bookingid': 385}, {'bookingid': 1156}, {'bookingid': 434}, {'bookingid': 504}, {'bookingid': 250}, {'bookingid': 888}, {'bookingid': 233}, {'bookingid': 516}, {'bookingid': 513}, {'bookingid': 529}, {'bookingid': 503}, {'bookingid': 140}, {'bookingid': 1033}, {'bookingid': 839}, {'bookingid': 926}, {'bookingid': 1059}, {'bookingid': 760}, {'bookingid': 732}, {'bookingid': 1076}, {'bookingid': 423}, {'bookingid': 663}, {'bookingid': 577}, {'bookingid': 156}, {'bookingid': 172}, {'bookingid': 239}, {'bookingid': 844}, {'bookingid': 650}, {'bookingid': 986}, {'bookingid': 720}, {'bookingid': 602}, {'bookingid': 1026}, {'bookingid': 304}, {'bookingid': 580}, {'bookingid': 485}, {'bookingid': 958}, {'bookingid': 129}, {'bookingid': 1142}, {'bookingid': 310}, {'bookingid': 7}, {'bookingid': 880}, {'bookingid': 645}, {'bookingid': 322}, {'bookingid': 1050}, {'bookingid': 43}, {'bookingid': 428}, {'bookingid': 171}, {'bookingid': 1006}, {'bookingid': 826}, {'bookingid': 1078}, {'bookingid': 119}, {'bookingid': 624}, {'bookingid': 845}, {'bookingid': 750}, {'bookingid': 570}, {'bookingid': 900}, {'bookingid': 1084}, {'bookingid': 497}, {'bookingid': 381}, {'bookingid': 797}, {'bookingid': 242}, {'bookingid': 928}, {'bookingid': 739}, {'bookingid': 976}, {'bookingid': 1153}, {'bookingid': 190}, {'bookingid': 55}, {'bookingid': 412}, {'bookingid': 492}, {'bookingid': 32}, {'bookingid': 743}, {'bookingid': 674}, {'bookingid': 510}, {'bookingid': 1040}, {'bookingid': 718}]</msg>
+<arg>${lista}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-09-19T17:52:59.923247" elapsed="0.000779"/>
+</kw>
+<return>
+<value>${lista}</value>
+<status status="PASS" start="2025-09-19T17:52:59.924111" elapsed="0.000072"/>
+</return>
+<msg time="2025-09-19T17:52:59.924750" level="INFO">${lista} = [{'bookingid': 260}, {'bookingid': 523}, {'bookingid': 742}, {'bookingid': 968}, {'bookingid': 72}, {'bookingid': 867}, {'bookingid': 262}, {'bookingid': 445}, {'bookingid': 319}, {'bookingid': 130}, ...</msg>
+<var>${lista}</var>
+<status status="PASS" start="2025-09-19T17:52:59.762716" elapsed="0.162073"/>
+</kw>
+<kw name="Should Not Be Empty" owner="BuiltIn">
+<msg time="2025-09-19T17:52:59.925324" level="INFO">Length is 826.</msg>
+<arg>${lista}</arg>
+<doc>Verifies that the given item is not empty.</doc>
+<status status="PASS" start="2025-09-19T17:52:59.925099" elapsed="0.000312"/>
+</kw>
+<status status="PASS" start="2025-09-19T17:52:59.762002" elapsed="0.163821"/>
+</test>
+<test id="s1-s1-s1-t4" name="Obter Reserva Por ID" line="29">
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2025-09-19T17:53:00.081094" level="INFO">GET Request : url=https://restful-booker.herokuapp.com/booking/1187 
+ path_url=/booking/1187 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive'} 
+ body=None 
+ </msg>
+<msg time="2025-09-19T17:53:00.081199" level="INFO">GET Response : url=https://restful-booker.herokuapp.com/booking/1187 
+ status=200, reason=OK 
+ headers={'Content-Length': '169', 'Content-Type': 'application/json; charset=utf-8', 'Date': 'Fri, 19 Sep 2025 20:52:57 GMT', 'Etag': 'W/"a9-ICYLx7q97L3/s6wu9U71apSyu/w"', 'Nel': '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}', 'Report-To': '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=KYBcgDOykOJGHj8DR7jEljYj341n33Lm%2FK0vP4WZydE%3D\\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\\u0026ts=1758315177"}],"max_age":3600}', 'Reporting-Endpoints': 'heroku-nel="https://nel.heroku.com/reports?s=KYBcgDOykOJGHj8DR7jEljYj341n33Lm%2FK0vP4WZydE%3D&amp;sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&amp;ts=1758315177"', 'Server': 'Heroku', 'Via': '1.1 heroku-router', 'X-Powered-By': 'Express'} 
+ body={"firstname":"Joao","lastname":"Bruno","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2025-01-01","checkout":"2025-01-10"},"additionalneeds":"Breakfast"} 
+ </msg>
+<msg time="2025-09-19T17:53:00.081352" level="INFO">C:\Users\Dudu\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py:1097: InsecureRequestWarning: Unverified HTTPS request is being made to host 'restful-booker.herokuapp.com'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2025-09-19T17:53:00.081947" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>restful</arg>
+<arg>/booking/${ID_RESERVA}</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2025-09-19T17:52:59.927495" elapsed="0.154530"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2025-09-19T17:53:00.083033" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${response.status_code}</arg>
+<arg>200</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2025-09-19T17:53:00.082390" elapsed="0.000736"/>
+</kw>
+<status status="PASS" start="2025-09-19T17:52:59.926648" elapsed="0.156748"/>
+</test>
+<test id="s1-s1-s1-t5" name="Obter Reserva Inexistente" line="33">
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2025-09-19T17:53:00.237139" level="INFO">GET Request : url=https://restful-booker.herokuapp.com/booking/999999 
+ path_url=/booking/999999 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive'} 
+ body=None 
+ </msg>
+<msg time="2025-09-19T17:53:00.237261" level="INFO">GET Response : url=https://restful-booker.herokuapp.com/booking/999999 
+ status=404, reason=Not Found 
+ headers={'Content-Length': '9', 'Content-Type': 'text/plain; charset=utf-8', 'Date': 'Fri, 19 Sep 2025 20:52:57 GMT', 'Etag': 'W/"9-0gXL1ngzMqISxa6S1zx3F4wtLyg"', 'Nel': '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}', 'Report-To': '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=KYBcgDOykOJGHj8DR7jEljYj341n33Lm%2FK0vP4WZydE%3D\\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\\u0026ts=1758315177"}],"max_age":3600}', 'Reporting-Endpoints': 'heroku-nel="https://nel.heroku.com/reports?s=KYBcgDOykOJGHj8DR7jEljYj341n33Lm%2FK0vP4WZydE%3D&amp;sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&amp;ts=1758315177"', 'Server': 'Heroku', 'Via': '1.1 heroku-router', 'X-Powered-By': 'Express'} 
+ body=Not Found 
+ </msg>
+<msg time="2025-09-19T17:53:00.237363" level="INFO">C:\Users\Dudu\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py:1097: InsecureRequestWarning: Unverified HTTPS request is being made to host 'restful-booker.herokuapp.com'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2025-09-19T17:53:00.237984" level="INFO">${resp} = &lt;Response [404]&gt;</msg>
+<var>${resp}</var>
+<arg>restful</arg>
+<arg>/booking/999999</arg>
+<arg>expected_status=404</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2025-09-19T17:53:00.084477" elapsed="0.153582"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2025-09-19T17:53:00.239124" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${resp.status_code}</arg>
+<arg>404</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2025-09-19T17:53:00.238445" elapsed="0.000771"/>
+</kw>
+<status status="PASS" start="2025-09-19T17:53:00.083967" elapsed="0.155531"/>
+</test>
+<test id="s1-s1-s1-t6" name="Fazer Login" line="37">
+<kw name="Load Json From File" owner="JSONLibrary">
+<msg time="2025-09-19T17:53:00.241592" level="INFO">${LOGIN} = {'username': 'admin', 'password': 'password123'}</msg>
+<var>${LOGIN}</var>
+<arg>${EXECDIR}/dados/login.json</arg>
+<doc>Load JSON from file.</doc>
+<status status="PASS" start="2025-09-19T17:53:00.240815" elapsed="0.000832"/>
+</kw>
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2025-09-19T17:53:00.394595" level="INFO">POST Request : url=https://restful-booker.herokuapp.com/auth 
+ path_url=/auth 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Length': '48', 'Content-Type': 'application/json'} 
+ body=b'{"username": "admin", "password": "password123"}' 
+ </msg>
+<msg time="2025-09-19T17:53:00.394757" level="INFO">POST Response : url=https://restful-booker.herokuapp.com/auth 
+ status=200, reason=OK 
+ headers={'Content-Length': '27', 'Content-Type': 'application/json; charset=utf-8', 'Date': 'Fri, 19 Sep 2025 20:52:57 GMT', 'Etag': 'W/"1b-66cl7hUnJj22s3Fl/29OZAMYa+0"', 'Nel': '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}', 'Report-To': '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=KYBcgDOykOJGHj8DR7jEljYj341n33Lm%2FK0vP4WZydE%3D\\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\\u0026ts=1758315177"}],"max_age":3600}', 'Reporting-Endpoints': 'heroku-nel="https://nel.heroku.com/reports?s=KYBcgDOykOJGHj8DR7jEljYj341n33Lm%2FK0vP4WZydE%3D&amp;sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&amp;ts=1758315177"', 'Server': 'Heroku', 'Via': '1.1 heroku-router', 'X-Powered-By': 'Express'} 
+ body={"token":"b0a05fc29b2af29"} 
+ </msg>
+<msg time="2025-09-19T17:53:00.395349" level="INFO">C:\Users\Dudu\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py:1097: InsecureRequestWarning: Unverified HTTPS request is being made to host 'restful-booker.herokuapp.com'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2025-09-19T17:53:00.396305" level="INFO">${resp} = &lt;Response [200]&gt;</msg>
+<var>${resp}</var>
+<arg>restful</arg>
+<arg>/auth</arg>
+<arg>json=${LOGIN}</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2025-09-19T17:53:00.241984" elapsed="0.154392"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2025-09-19T17:53:00.397419" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${resp.status_code}</arg>
+<arg>200</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2025-09-19T17:53:00.396750" elapsed="0.000760"/>
+</kw>
+<kw name="Convert To Dictionary" owner="Collections">
+<msg time="2025-09-19T17:53:00.398497" level="INFO">${json} = {'token': 'b0a05fc29b2af29'}</msg>
+<var>${json}</var>
+<arg>${resp.json()}</arg>
+<doc>Converts the given ``item`` to a Python ``dict`` type.</doc>
+<status status="PASS" start="2025-09-19T17:53:00.397807" elapsed="0.000729"/>
+</kw>
+<kw name="Get From Dictionary" owner="Collections">
+<msg time="2025-09-19T17:53:00.399047" level="INFO">${token} = b0a05fc29b2af29</msg>
+<var>${token}</var>
+<arg>${json}</arg>
+<arg>token</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<status status="PASS" start="2025-09-19T17:53:00.398814" elapsed="0.000267"/>
+</kw>
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2025-09-19T17:53:00.399605" level="INFO">${TOKEN} = b0a05fc29b2af29</msg>
+<arg>${TOKEN}</arg>
+<arg>${token}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2025-09-19T17:53:00.399345" elapsed="0.000317"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-09-19T17:53:00.400061" level="INFO">Token gerado: b0a05fc29b2af29</msg>
+<arg>Token gerado: ${TOKEN}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-09-19T17:53:00.399886" elapsed="0.000239"/>
+</kw>
+<status status="PASS" start="2025-09-19T17:53:00.240147" elapsed="0.160238"/>
+</test>
+<test id="s1-s1-s1-t7" name="Atualizar Reserva Existente" line="46">
+<kw name="Atualizar Reserva" owner="keywords_reservas">
+<kw name="Load Json From File" owner="JSONLibrary">
+<msg time="2025-09-19T17:53:00.403211" level="INFO">${dados} = {'firstname': 'Lucas', 'lastname': 'Atualizado', 'totalprice': 200, 'depositpaid': True, 'bookingdates': {'checkin': '2025-10-01', 'checkout': '2025-10-05'}, 'additionalneeds': 'Lunch'}</msg>
+<var>${dados}</var>
+<arg>${EXECDIR}/dados/reservas/${arquivo_json}</arg>
+<doc>Load JSON from file.</doc>
+<status status="PASS" start="2025-09-19T17:53:00.402383" elapsed="0.000888"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-09-19T17:53:00.404098" level="INFO">${headers} = {'Content-Type': 'application/json', 'Cookie': 'token=b0a05fc29b2af29'}</msg>
+<var>${headers}</var>
+<arg>Content-Type=application/json</arg>
+<arg>Cookie=token=${TOKEN}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-09-19T17:53:00.403502" elapsed="0.000656"/>
+</kw>
+<kw name="PUT On Session" owner="RequestsLibrary">
+<msg time="2025-09-19T17:53:00.559773" level="INFO">PUT Request : url=https://restful-booker.herokuapp.com/booking/1187 
+ path_url=/booking/1187 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Cookie': 'token=b0a05fc29b2af29', 'Content-Length': '185'} 
+ body=b'{"firstname": "Lucas", "lastname": "Atualizado", "totalprice": 200, "depositpaid": true, "bookingdates": {"checkin": "2025-10-01", "checkout": "2025-10-05"}, "additionalneeds": "Lunch"}' 
+ </msg>
+<msg time="2025-09-19T17:53:00.559896" level="INFO">PUT Response : url=https://restful-booker.herokuapp.com/booking/1187 
+ status=200, reason=OK 
+ headers={'Content-Length': '171', 'Content-Type': 'application/json; charset=utf-8', 'Date': 'Fri, 19 Sep 2025 20:52:57 GMT', 'Etag': 'W/"ab-Pzu1l7oIttaUvbnrK3f5g0wnwIo"', 'Nel': '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}', 'Report-To': '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=KYBcgDOykOJGHj8DR7jEljYj341n33Lm%2FK0vP4WZydE%3D\\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\\u0026ts=1758315177"}],"max_age":3600}', 'Reporting-Endpoints': 'heroku-nel="https://nel.heroku.com/reports?s=KYBcgDOykOJGHj8DR7jEljYj341n33Lm%2FK0vP4WZydE%3D&amp;sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&amp;ts=1758315177"', 'Server': 'Heroku', 'Via': '1.1 heroku-router', 'X-Powered-By': 'Express'} 
+ body={"firstname":"Lucas","lastname":"Atualizado","totalprice":200,"depositpaid":true,"bookingdates":{"checkin":"2025-10-01","checkout":"2025-10-05"},"additionalneeds":"Lunch"} 
+ </msg>
+<msg time="2025-09-19T17:53:00.559991" level="INFO">C:\Users\Dudu\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py:1097: InsecureRequestWarning: Unverified HTTPS request is being made to host 'restful-booker.herokuapp.com'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2025-09-19T17:53:00.560560" level="INFO">${resp} = &lt;Response [200]&gt;</msg>
+<var>${resp}</var>
+<arg>restful</arg>
+<arg>/booking/${id}</arg>
+<arg>json=${dados}</arg>
+<arg>headers=${headers}</arg>
+<doc>Sends a PUT request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2025-09-19T17:53:00.404365" elapsed="0.156249"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2025-09-19T17:53:00.561561" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${resp.status_code}</arg>
+<arg>200</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2025-09-19T17:53:00.560850" elapsed="0.000805"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-09-19T17:53:00.562447" level="INFO">{'firstname': 'Lucas', 'lastname': 'Atualizado', 'totalprice': 200, 'depositpaid': True, 'bookingdates': {'checkin': '2025-10-01', 'checkout': '2025-10-05'}, 'additionalneeds': 'Lunch'}</msg>
+<arg>${resp.json()}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-09-19T17:53:00.561842" elapsed="0.000669"/>
+</kw>
+<return>
+<value>${resp}</value>
+<status status="PASS" start="2025-09-19T17:53:00.562585" elapsed="0.000059"/>
+</return>
+<msg time="2025-09-19T17:53:00.562821" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>${ID_RESERVA}</arg>
+<arg>reserva_update.json</arg>
+<status status="PASS" start="2025-09-19T17:53:00.401885" elapsed="0.160967"/>
+</kw>
+<kw name="Should Be Equal As Strings" owner="BuiltIn">
+<msg time="2025-09-19T17:53:00.563700" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${response.status_code}</arg>
+<arg>200</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<status status="PASS" start="2025-09-19T17:53:00.563160" elapsed="0.000613"/>
+</kw>
+<status status="PASS" start="2025-09-19T17:53:00.401102" elapsed="0.162907"/>
+</test>
+<test id="s1-s1-s1-t8" name="Deletar Reserva Existente" line="50">
+<kw name="Deletar Reserva" owner="keywords_reservas">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-09-19T17:53:00.566224" level="INFO">${headers} = {'Cookie': 'token=b0a05fc29b2af29'}</msg>
+<var>${headers}</var>
+<arg>Cookie=token=${TOKEN}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-09-19T17:53:00.565859" elapsed="0.000508"/>
+</kw>
+<kw name="DELETE On Session" owner="RequestsLibrary">
+<msg time="2025-09-19T17:53:00.720200" level="INFO">DELETE Request : url=https://restful-booker.herokuapp.com/booking/1187 
+ path_url=/booking/1187 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Cookie': 'token=b0a05fc29b2af29', 'Content-Length': '0'} 
+ body=None 
+ </msg>
+<msg time="2025-09-19T17:53:00.720317" level="INFO">DELETE Response : url=https://restful-booker.herokuapp.com/booking/1187 
+ status=201, reason=Created 
+ headers={'Content-Length': '7', 'Content-Type': 'text/plain; charset=utf-8', 'Date': 'Fri, 19 Sep 2025 20:52:58 GMT', 'Etag': 'W/"7-rM9AyJuqT6iOan/xHh+AW+7K/T8"', 'Nel': '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}', 'Report-To': '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=Lp7OA3ZiC1Hm5aR6IwsPsCJgkgulAyg5m4NBeeo2efU%3D\\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\\u0026ts=1758315178"}],"max_age":3600}', 'Reporting-Endpoints': 'heroku-nel="https://nel.heroku.com/reports?s=Lp7OA3ZiC1Hm5aR6IwsPsCJgkgulAyg5m4NBeeo2efU%3D&amp;sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&amp;ts=1758315178"', 'Server': 'Heroku', 'Via': '1.1 heroku-router', 'X-Powered-By': 'Express'} 
+ body=Created 
+ </msg>
+<msg time="2025-09-19T17:53:00.720417" level="INFO">C:\Users\Dudu\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py:1097: InsecureRequestWarning: Unverified HTTPS request is being made to host 'restful-booker.herokuapp.com'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2025-09-19T17:53:00.720950" level="INFO">${resp} = &lt;Response [201]&gt;</msg>
+<var>${resp}</var>
+<arg>restful</arg>
+<arg>/booking/${id}</arg>
+<arg>headers=${headers}</arg>
+<arg>expected_status=any</arg>
+<doc>Sends a DELETE request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2025-09-19T17:53:00.566558" elapsed="0.154446"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-09-19T17:53:00.721840" level="INFO">Status da exclusão: 201</msg>
+<arg>Status da exclusão: ${resp.status_code}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-09-19T17:53:00.721216" elapsed="0.000699"/>
+</kw>
+<return>
+<value>${resp}</value>
+<status status="PASS" start="2025-09-19T17:53:00.721998" elapsed="0.000048"/>
+</return>
+<msg time="2025-09-19T17:53:00.722226" level="INFO">${response} = &lt;Response [201]&gt;</msg>
+<var>${response}</var>
+<arg>${ID_RESERVA}</arg>
+<status status="PASS" start="2025-09-19T17:53:00.565352" elapsed="0.156908"/>
+</kw>
+<kw name="Should Be True" owner="BuiltIn">
+<arg>${response.status_code} in [200,201,204]</arg>
+<doc>Fails if the given condition is not true.</doc>
+<status status="PASS" start="2025-09-19T17:53:00.722553" elapsed="0.000645"/>
+</kw>
+<status status="PASS" start="2025-09-19T17:53:00.564631" elapsed="0.158836"/>
+</test>
+<test id="s1-s1-s1-t9" name="Deletar Reserva Inexistente" line="55">
+<kw name="Deletar Reserva" owner="keywords_reservas">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-09-19T17:53:00.725400" level="INFO">${headers} = {'Cookie': 'token=b0a05fc29b2af29'}</msg>
+<var>${headers}</var>
+<arg>Cookie=token=${TOKEN}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-09-19T17:53:00.725087" elapsed="0.000361"/>
+</kw>
+<kw name="DELETE On Session" owner="RequestsLibrary">
+<msg time="2025-09-19T17:53:00.878340" level="INFO">DELETE Request : url=https://restful-booker.herokuapp.com/booking/999999 
+ path_url=/booking/999999 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Cookie': 'token=b0a05fc29b2af29', 'Content-Length': '0'} 
+ body=None 
+ </msg>
+<msg time="2025-09-19T17:53:00.878462" level="INFO">DELETE Response : url=https://restful-booker.herokuapp.com/booking/999999 
+ status=405, reason=Method Not Allowed 
+ headers={'Content-Length': '18', 'Content-Type': 'text/plain; charset=utf-8', 'Date': 'Fri, 19 Sep 2025 20:52:58 GMT', 'Etag': 'W/"12-UGJMK66P4abaBlq0vKHJaCKuGCA"', 'Nel': '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}', 'Report-To': '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=Lp7OA3ZiC1Hm5aR6IwsPsCJgkgulAyg5m4NBeeo2efU%3D\\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\\u0026ts=1758315178"}],"max_age":3600}', 'Reporting-Endpoints': 'heroku-nel="https://nel.heroku.com/reports?s=Lp7OA3ZiC1Hm5aR6IwsPsCJgkgulAyg5m4NBeeo2efU%3D&amp;sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&amp;ts=1758315178"', 'Server': 'Heroku', 'Via': '1.1 heroku-router', 'X-Powered-By': 'Express'} 
+ body=Method Not Allowed 
+ </msg>
+<msg time="2025-09-19T17:53:00.878550" level="INFO">C:\Users\Dudu\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py:1097: InsecureRequestWarning: Unverified HTTPS request is being made to host 'restful-booker.herokuapp.com'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2025-09-19T17:53:00.879113" level="INFO">${resp} = &lt;Response [405]&gt;</msg>
+<var>${resp}</var>
+<arg>restful</arg>
+<arg>/booking/${id}</arg>
+<arg>headers=${headers}</arg>
+<arg>expected_status=any</arg>
+<doc>Sends a DELETE request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2025-09-19T17:53:00.725620" elapsed="0.153548"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-09-19T17:53:00.880015" level="INFO">Status da exclusão: 405</msg>
+<arg>Status da exclusão: ${resp.status_code}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-09-19T17:53:00.879390" elapsed="0.000705"/>
+</kw>
+<return>
+<value>${resp}</value>
+<status status="PASS" start="2025-09-19T17:53:00.880178" elapsed="0.000050"/>
+</return>
+<msg time="2025-09-19T17:53:00.880425" level="INFO">${response} = &lt;Response [405]&gt;</msg>
+<var>${response}</var>
+<arg>999999</arg>
+<status status="PASS" start="2025-09-19T17:53:00.724693" elapsed="0.155766"/>
+</kw>
+<kw name="Should Be True" owner="BuiltIn">
+<arg>${response.status_code} in [404,405]</arg>
+<doc>Fails if the given condition is not true.</doc>
+<status status="PASS" start="2025-09-19T17:53:00.880775" elapsed="0.000681"/>
+</kw>
+<status status="PASS" start="2025-09-19T17:53:00.724025" elapsed="0.157730"/>
+</test>
+<status status="PASS" start="2025-09-19T17:52:58.325437" elapsed="2.557228"/>
+</suite>
+<suite id="s1-s1-s2" name="Listar Reservas" source="C:\Users\Dudu\Desktop\test\Robot\RobotFramework\Trabalho Robot\testes\reservas\listar_reservas.robot">
+<test id="s1-s1-s2-t1" name="Listar Todas As Reservas" line="8">
+<kw name="Listar Reservas" owner="keywords_reservas">
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2025-09-19T17:53:01.052955" level="INFO">GET Request : url=https://restful-booker.herokuapp.com/booking 
+ path_url=/booking 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive'} 
+ body=None 
+ </msg>
+<msg time="2025-09-19T17:53:01.053196" level="INFO">GET Response : url=https://restful-booker.herokuapp.com/booking 
+ status=200, reason=OK 
+ headers={'Content-Length': '15075', 'Content-Type': 'application/json; charset=utf-8', 'Date': 'Fri, 19 Sep 2025 20:52:58 GMT', 'Etag': 'W/"3ae3-kGCXHGpRw+tiBUJbtGGbdqz6X+Y"', 'Nel': '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}', 'Report-To': '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=Lp7OA3ZiC1Hm5aR6IwsPsCJgkgulAyg5m4NBeeo2efU%3D\\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\\u0026ts=1758315178"}],"max_age":3600}', 'Reporting-Endpoints': 'heroku-nel="https://nel.heroku.com/reports?s=Lp7OA3ZiC1Hm5aR6IwsPsCJgkgulAyg5m4NBeeo2efU%3D&amp;sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&amp;ts=1758315178"', 'Server': 'Heroku', 'Via': '1.1 heroku-router', 'X-Powered-By': 'Express'} 
+ body=[{"bookingid":260},{"bookingid":523},{"bookingid":742},{"bookingid":968},{"bookingid":72},{"bookingid":867},{"bookingid":262},{"bookingid":445},{"bookingid":319},{"bookingid":130},{"bookingid":1013},{"bookingid":299},{"bookingid":1145},{"bookingid":731},{"bookingid":1073},{"bookingid":267},{"bookingid":1174},{"bookingid":336},{"bookingid":828},{"bookingid":277},{"bookingid":984},{"bookingid":1129},{"bookingid":110},{"bookingid":934},{"bookingid":977},{"bookingid":706},{"bookingid":1131},{"bookingid":168},{"bookingid":390},{"bookingid":268},{"bookingid":1185},{"bookingid":330},{"bookingid":209},{"bookingid":898},{"bookingid":134},{"bookingid":314},{"bookingid":484},{"bookingid":697},{"bookingid":713},{"bookingid":36},{"bookingid":276},{"bookingid":444},{"bookingid":1119},{"bookingid":1079},{"bookingid":57},{"bookingid":191},{"bookingid":1067},{"bookingid":930},{"bookingid":461},{"bookingid":1103},{"bookingid":204},{"bookingid":781},{"bookingid":401},{"bookingid":429},{"bookingid":469},{"bookingid":939},{"bookingid":245},{"bookingid":316},{"bookingid":94},{"bookingid":822},{"bookingid":1105},{"bookingid":1155},{"bookingid":549},{"bookingid":981},{"bookingid":1102},{"bookingid":702},{"bookingid":1140},{"bookingid":1127},{"bookingid":284},{"bookingid":75},{"bookingid":1146},{"bookingid":1017},{"bookingid":146},{"bookingid":601},{"bookingid":86},{"bookingid":559},{"bookingid":823},{"bookingid":42},{"bookingid":62},{"bookingid":480},{"bookingid":625},{"bookingid":959},{"bookingid":530},{"bookingid":1154},{"bookingid":534},{"bookingid":166},{"bookingid":1115},{"bookingid":437},{"bookingid":490},{"bookingid":125},{"bookingid":447},{"bookingid":501},{"bookingid":641},{"bookingid":540},{"bookingid":575},{"bookingid":126},{"bookingid":1032},{"bookingid":216},{"bookingid":887},{"bookingid":249},{"bookingid":1003},{"bookingid":1058},{"bookingid":211},{"bookingid":783},{"bookingid":325},{"bookingid":883},{"bookingid":632},{"bookingid":1139},{"bookingid":463},{"bookingid":451},{"bookingid":647},{"bookingid":631},{"bookingid":546},{"bookingid":749},{"bookingid":548},{"bookingid":220},{"bookingid":991},{"bookingid":627},{"bookingid":592},{"bookingid":371},{"bookingid":1171},{"bookingid":225},{"bookingid":779},{"bookingid":270},{"bookingid":114},{"bookingid":820},{"bookingid":1048},{"bookingid":1035},{"bookingid":425},{"bookingid":1159},{"bookingid":200},{"bookingid":324},{"bookingid":701},{"bookingid":363},{"bookingid":19},{"bookingid":207},{"bookingid":975},{"bookingid":65},{"bookingid":857},{"bookingid":21},{"bookingid":367},{"bookingid":393},{"bookingid":788},{"bookingid":196},{"bookingid":620},{"bookingid":653},{"bookingid":973},{"bookingid":1194},{"bookingid":201},{"bookingid":554},{"bookingid":226},{"bookingid":628},{"bookingid":970},{"bookingid":1068},{"bookingid":886},{"bookingid":1},{"bookingid":766},{"bookingid":756},{"bookingid":879},{"bookingid":4},{"bookingid":210},{"bookingid":690},{"bookingid":346},{"bookingid":754},{"bookingid":483},{"bookingid":854},{"bookingid":774},{"bookingid":52},{"bookingid":1148},{"bookingid":553},{"bookingid":164},{"bookingid":509},{"bookingid":479},{"bookingid":263},{"bookingid":73},{"bookingid":685},{"bookingid":212},{"bookingid":51},{"bookingid":98},{"bookingid":595},{"bookingid":855},{"bookingid":953},{"bookingid":18},{"bookingid":507},{"bookingid":1172},{"bookingid":338},{"bookingid":634},{"bookingid":673},{"bookingid":936},{"bookingid":893},{"bookingid":1179},{"bookingid":93},{"bookingid":296},{"bookingid":40},{"bookingid":908},{"bookingid":1098},{"bookingid":452},{"bookingid":50},{"bookingid":194},{"bookingid":1165},{"bookingid":1086},{"bookingid":301},{"bookingid":1022},{"bookingid":585},{"bookingid":231},{"bookingid":20},{"bookingid":1020},{"bookingid":924},{"bookingid":274},{"bookingid":914},{"bookingid":396},{"bookingid":465},{"bookingid":870},{"bookingid":459},{"bookingid":315},{"bookingid":344},{"bookingid":3},{"bookingid":1106},{"bookingid":29},{"bookingid":1044},{"bookingid":380},{"bookingid":450},{"bookingid":158},{"bookingid":286},{"bookingid":536},{"bookingid":802},{"bookingid":593},{"bookingid":815},{"bookingid":170},{"bookingid":737},{"bookingid":228},{"bookingid":600},{"bookingid":717},{"bookingid":122},{"bookingid":838},{"bookingid":34},{"bookingid":932},{"bookingid":1096},{"bookingid":912},{"bookingid":614},{"bookingid":339},{"bookingid":101},{"bookingid":640},{"bookingid":574},{"bookingid":517},{"bookingid":695},{"bookingid":1144},{"bookingid":1135},{"bookingid":767},{"bookingid":159},{"bookingid":1027},{"bookingid":460},{"bookingid":248},{"bookingid":966},{"bookingid":47},{"bookingid":359},{"bookingid":328},{"bookingid":840},{"bookingid":440},{"bookingid":1092},{"bookingid":464},{"bookingid":978},{"bookingid":607},{"bookingid":394},{"bookingid":915},{"bookingid":851},{"bookingid":15},{"bookingid":807},{"bookingid":543},{"bookingid":150},{"bookingid":498},{"bookingid":902},{"bookingid":675},{"bookingid":1066},{"bookingid":432},{"bookingid":361},{"bookingid":621},{"bookingid":963},{"bookingid":1018},{"bookingid":413},{"bookingid":681},{"bookingid":360},{"bookingid":8},{"bookingid":827},{"bookingid":565},{"bookingid":127},{"bookingid":389},{"bookingid":568},{"bookingid":303},{"bookingid":1122},{"bookingid":581},{"bookingid":636},{"bookingid":142},{"bookingid":894},{"bookingid":281},{"bookingid":995},{"bookingid":618},{"bookingid":362},{"bookingid":668},{"bookingid":1012},{"bookingid":680},{"bookingid":44},{"bookingid":456},{"bookingid":792},{"bookingid":1041},{"bookingid":1085},{"bookingid":598},{"bookingid":525},{"bookingid":311},{"bookingid":955},{"bookingid":696},{"bookingid":23},{"bookingid":587},{"bookingid":960},{"bookingid":573},{"bookingid":407},{"bookingid":1138},{"bookingid":875},{"bookingid":859},{"bookingid":345},{"bookingid":1151},{"bookingid":87},{"bookingid":342},{"bookingid":391},{"bookingid":682},{"bookingid":1025},{"bookingid":638},{"bookingid":406},{"bookingid":347},{"bookingid":489},{"bookingid":1166},{"bookingid":776},{"bookingid":106},{"bookingid":478},{"bookingid":333},{"bookingid":1065},{"bookingid":431},{"bookingid":872},{"bookingid":818},{"bookingid":644},{"bookingid":730},{"bookingid":64},{"bookingid":657},{"bookingid":769},{"bookingid":699},{"bookingid":160},{"bookingid":834},{"bookingid":1173},{"bookingid":1001},{"bookingid":1000},{"bookingid":703},{"bookingid":745},{"bookingid":901},{"bookingid":442},{"bookingid":715},{"bookingid":453},{"bookingid":1063},{"bookingid":354},{"bookingid":597},{"bookingid":271},{"bookingid":615},{"bookingid":829},{"bookingid":67},{"bookingid":738},{"bookingid":762},{"bookingid":180},{"bookingid":6},{"bookingid":185},{"bookingid":232},{"bookingid":1126},{"bookingid":563},{"bookingid":547},{"bookingid":997},{"bookingid":1074},{"bookingid":515},{"bookingid":1029},{"bookingid":768},{"bookingid":669},{"bookingid":31},{"bookingid":951},{"bookingid":891},{"bookingid":616},{"bookingid":956},{"bookingid":612},{"bookingid":141},{"bookingid":777},{"bookingid":117},{"bookingid":1168},{"bookingid":12},{"bookingid":882},{"bookingid":726},{"bookingid":179},{"bookingid":544},{"bookingid":558},{"bookingid":744},{"bookingid":794},{"bookingid":2},{"bookingid":13},{"bookingid":418},{"bookingid":470},{"bookingid":282},{"bookingid":524},{"bookingid":903},{"bookingid":206},{"bookingid":619},{"bookingid":1093},{"bookingid":519},{"bookingid":805},{"bookingid":244},{"bookingid":5},{"bookingid":771},{"bookingid":686},{"bookingid":918},{"bookingid":54},{"bookingid":1136},{"bookingid":1080},{"bookingid":449},{"bookingid":366},{"bookingid":375},{"bookingid":1193},{"bookingid":419},{"bookingid":306},{"bookingid":291},{"bookingid":264},{"bookingid":748},{"bookingid":53},{"bookingid":422},{"bookingid":579},{"bookingid":123},{"bookingid":162},{"bookingid":812},{"bookingid":937},{"bookingid":643},{"bookingid":1132},{"bookingid":985},{"bookingid":288},{"bookingid":186},{"bookingid":175},{"bookingid":355},{"bookingid":16},{"bookingid":873},{"bookingid":910},{"bookingid":109},{"bookingid":66},{"bookingid":988},{"bookingid":1113},{"bookingid":383},{"bookingid":761},{"bookingid":92},{"bookingid":1110},{"bookingid":992},{"bookingid":377},{"bookingid":913},{"bookingid":49},{"bookingid":39},{"bookingid":1087},{"bookingid":852},{"bookingid":724},{"bookingid":113},{"bookingid":1072},{"bookingid":734},{"bookingid":866},{"bookingid":1024},{"bookingid":438},{"bookingid":384},{"bookingid":255},{"bookingid":860},{"bookingid":1180},{"bookingid":1015},{"bookingid":1161},{"bookingid":1178},{"bookingid":177},{"bookingid":472},{"bookingid":89},{"bookingid":189},{"bookingid":1192},{"bookingid":37},{"bookingid":83},{"bookingid":496},{"bookingid":356},{"bookingid":661},{"bookingid":1162},{"bookingid":132},{"bookingid":84},{"bookingid":1009},{"bookingid":1057},{"bookingid":45},{"bookingid":502},{"bookingid":133},{"bookingid":801},{"bookingid":813},{"bookingid":348},{"bookingid":994},{"bookingid":238},{"bookingid":704},{"bookingid":293},{"bookingid":1039},{"bookingid":24},{"bookingid":1200},{"bookingid":885},{"bookingid":105},{"bookingid":710},{"bookingid":907},{"bookingid":528},{"bookingid":10},{"bookingid":722},{"bookingid":671},{"bookingid":102},{"bookingid":115},{"bookingid":486},{"bookingid":77},{"bookingid":1097},{"bookingid":340},{"bookingid":514},{"bookingid":416},{"bookingid":537},{"bookingid":606},{"bookingid":221},{"bookingid":629},{"bookingid":806},{"bookingid":654},{"bookingid":684},{"bookingid":257},{"bookingid":1052},{"bookingid":567},{"bookingid":835},{"bookingid":28},{"bookingid":531},{"bookingid":952},{"bookingid":964},{"bookingid":474},{"bookingid":878},{"bookingid":677},{"bookingid":27},{"bookingid":61},{"bookingid":1081},{"bookingid":353},{"bookingid":1125},{"bookingid":279},{"bookingid":651},{"bookingid":735},{"bookingid":404},{"bookingid":199},{"bookingid":410},{"bookingid":446},{"bookingid":224},{"bookingid":33},{"bookingid":725},{"bookingid":218},{"bookingid":182},{"bookingid":1186},{"bookingid":96},{"bookingid":780},{"bookingid":1167},{"b... (set the log level to DEBUG or TRACE to see the full content) 
+ </msg>
+<msg time="2025-09-19T17:53:01.053716" level="INFO">C:\Users\Dudu\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py:1097: InsecureRequestWarning: Unverified HTTPS request is being made to host 'restful-booker.herokuapp.com'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2025-09-19T17:53:01.054588" level="INFO">${resp} = &lt;Response [200]&gt;</msg>
+<var>${resp}</var>
+<arg>restful</arg>
+<arg>/booking</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2025-09-19T17:53:00.895544" elapsed="0.159140"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2025-09-19T17:53:01.055982" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${resp.status_code}</arg>
+<arg>200</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2025-09-19T17:53:01.054992" elapsed="0.001131"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-09-19T17:53:01.058664" level="INFO">${lista} = [{'bookingid': 260}, {'bookingid': 523}, {'bookingid': 742}, {'bookingid': 968}, {'bookingid': 72}, {'bookingid': 867}, {'bookingid': 262}, {'bookingid': 445}, {'bookingid': 319}, {'bookingid': 130}, ...</msg>
+<var>${lista}</var>
+<arg>${resp.json()}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-09-19T17:53:01.056412" elapsed="0.002384"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-09-19T17:53:01.060090" level="INFO">[{'bookingid': 260}, {'bookingid': 523}, {'bookingid': 742}, {'bookingid': 968}, {'bookingid': 72}, {'bookingid': 867}, {'bookingid': 262}, {'bookingid': 445}, {'bookingid': 319}, {'bookingid': 130}, {'bookingid': 1013}, {'bookingid': 299}, {'bookingid': 1145}, {'bookingid': 731}, {'bookingid': 1073}, {'bookingid': 267}, {'bookingid': 1174}, {'bookingid': 336}, {'bookingid': 828}, {'bookingid': 277}, {'bookingid': 984}, {'bookingid': 1129}, {'bookingid': 110}, {'bookingid': 934}, {'bookingid': 977}, {'bookingid': 706}, {'bookingid': 1131}, {'bookingid': 168}, {'bookingid': 390}, {'bookingid': 268}, {'bookingid': 1185}, {'bookingid': 330}, {'bookingid': 209}, {'bookingid': 898}, {'bookingid': 134}, {'bookingid': 314}, {'bookingid': 484}, {'bookingid': 697}, {'bookingid': 713}, {'bookingid': 36}, {'bookingid': 276}, {'bookingid': 444}, {'bookingid': 1119}, {'bookingid': 1079}, {'bookingid': 57}, {'bookingid': 191}, {'bookingid': 1067}, {'bookingid': 930}, {'bookingid': 461}, {'bookingid': 1103}, {'bookingid': 204}, {'bookingid': 781}, {'bookingid': 401}, {'bookingid': 429}, {'bookingid': 469}, {'bookingid': 939}, {'bookingid': 245}, {'bookingid': 316}, {'bookingid': 94}, {'bookingid': 822}, {'bookingid': 1105}, {'bookingid': 1155}, {'bookingid': 549}, {'bookingid': 981}, {'bookingid': 1102}, {'bookingid': 702}, {'bookingid': 1140}, {'bookingid': 1127}, {'bookingid': 284}, {'bookingid': 75}, {'bookingid': 1146}, {'bookingid': 1017}, {'bookingid': 146}, {'bookingid': 601}, {'bookingid': 86}, {'bookingid': 559}, {'bookingid': 823}, {'bookingid': 42}, {'bookingid': 62}, {'bookingid': 480}, {'bookingid': 625}, {'bookingid': 959}, {'bookingid': 530}, {'bookingid': 1154}, {'bookingid': 534}, {'bookingid': 166}, {'bookingid': 1115}, {'bookingid': 437}, {'bookingid': 490}, {'bookingid': 125}, {'bookingid': 447}, {'bookingid': 501}, {'bookingid': 641}, {'bookingid': 540}, {'bookingid': 575}, {'bookingid': 126}, {'bookingid': 1032}, {'bookingid': 216}, {'bookingid': 887}, {'bookingid': 249}, {'bookingid': 1003}, {'bookingid': 1058}, {'bookingid': 211}, {'bookingid': 783}, {'bookingid': 325}, {'bookingid': 883}, {'bookingid': 632}, {'bookingid': 1139}, {'bookingid': 463}, {'bookingid': 451}, {'bookingid': 647}, {'bookingid': 631}, {'bookingid': 546}, {'bookingid': 749}, {'bookingid': 548}, {'bookingid': 220}, {'bookingid': 991}, {'bookingid': 627}, {'bookingid': 592}, {'bookingid': 371}, {'bookingid': 1171}, {'bookingid': 225}, {'bookingid': 779}, {'bookingid': 270}, {'bookingid': 114}, {'bookingid': 820}, {'bookingid': 1048}, {'bookingid': 1035}, {'bookingid': 425}, {'bookingid': 1159}, {'bookingid': 200}, {'bookingid': 324}, {'bookingid': 701}, {'bookingid': 363}, {'bookingid': 19}, {'bookingid': 207}, {'bookingid': 975}, {'bookingid': 65}, {'bookingid': 857}, {'bookingid': 21}, {'bookingid': 367}, {'bookingid': 393}, {'bookingid': 788}, {'bookingid': 196}, {'bookingid': 620}, {'bookingid': 653}, {'bookingid': 973}, {'bookingid': 1194}, {'bookingid': 201}, {'bookingid': 554}, {'bookingid': 226}, {'bookingid': 628}, {'bookingid': 970}, {'bookingid': 1068}, {'bookingid': 886}, {'bookingid': 1}, {'bookingid': 766}, {'bookingid': 756}, {'bookingid': 879}, {'bookingid': 4}, {'bookingid': 210}, {'bookingid': 690}, {'bookingid': 346}, {'bookingid': 754}, {'bookingid': 483}, {'bookingid': 854}, {'bookingid': 774}, {'bookingid': 52}, {'bookingid': 1148}, {'bookingid': 553}, {'bookingid': 164}, {'bookingid': 509}, {'bookingid': 479}, {'bookingid': 263}, {'bookingid': 73}, {'bookingid': 685}, {'bookingid': 212}, {'bookingid': 51}, {'bookingid': 98}, {'bookingid': 595}, {'bookingid': 855}, {'bookingid': 953}, {'bookingid': 18}, {'bookingid': 507}, {'bookingid': 1172}, {'bookingid': 338}, {'bookingid': 634}, {'bookingid': 673}, {'bookingid': 936}, {'bookingid': 893}, {'bookingid': 1179}, {'bookingid': 93}, {'bookingid': 296}, {'bookingid': 40}, {'bookingid': 908}, {'bookingid': 1098}, {'bookingid': 452}, {'bookingid': 50}, {'bookingid': 194}, {'bookingid': 1165}, {'bookingid': 1086}, {'bookingid': 301}, {'bookingid': 1022}, {'bookingid': 585}, {'bookingid': 231}, {'bookingid': 20}, {'bookingid': 1020}, {'bookingid': 924}, {'bookingid': 274}, {'bookingid': 914}, {'bookingid': 396}, {'bookingid': 465}, {'bookingid': 870}, {'bookingid': 459}, {'bookingid': 315}, {'bookingid': 344}, {'bookingid': 3}, {'bookingid': 1106}, {'bookingid': 29}, {'bookingid': 1044}, {'bookingid': 380}, {'bookingid': 450}, {'bookingid': 158}, {'bookingid': 286}, {'bookingid': 536}, {'bookingid': 802}, {'bookingid': 593}, {'bookingid': 815}, {'bookingid': 170}, {'bookingid': 737}, {'bookingid': 228}, {'bookingid': 600}, {'bookingid': 717}, {'bookingid': 122}, {'bookingid': 838}, {'bookingid': 34}, {'bookingid': 932}, {'bookingid': 1096}, {'bookingid': 912}, {'bookingid': 614}, {'bookingid': 339}, {'bookingid': 101}, {'bookingid': 640}, {'bookingid': 574}, {'bookingid': 517}, {'bookingid': 695}, {'bookingid': 1144}, {'bookingid': 1135}, {'bookingid': 767}, {'bookingid': 159}, {'bookingid': 1027}, {'bookingid': 460}, {'bookingid': 248}, {'bookingid': 966}, {'bookingid': 47}, {'bookingid': 359}, {'bookingid': 328}, {'bookingid': 840}, {'bookingid': 440}, {'bookingid': 1092}, {'bookingid': 464}, {'bookingid': 978}, {'bookingid': 607}, {'bookingid': 394}, {'bookingid': 915}, {'bookingid': 851}, {'bookingid': 15}, {'bookingid': 807}, {'bookingid': 543}, {'bookingid': 150}, {'bookingid': 498}, {'bookingid': 902}, {'bookingid': 675}, {'bookingid': 1066}, {'bookingid': 432}, {'bookingid': 361}, {'bookingid': 621}, {'bookingid': 963}, {'bookingid': 1018}, {'bookingid': 413}, {'bookingid': 681}, {'bookingid': 360}, {'bookingid': 8}, {'bookingid': 827}, {'bookingid': 565}, {'bookingid': 127}, {'bookingid': 389}, {'bookingid': 568}, {'bookingid': 303}, {'bookingid': 1122}, {'bookingid': 581}, {'bookingid': 636}, {'bookingid': 142}, {'bookingid': 894}, {'bookingid': 281}, {'bookingid': 995}, {'bookingid': 618}, {'bookingid': 362}, {'bookingid': 668}, {'bookingid': 1012}, {'bookingid': 680}, {'bookingid': 44}, {'bookingid': 456}, {'bookingid': 792}, {'bookingid': 1041}, {'bookingid': 1085}, {'bookingid': 598}, {'bookingid': 525}, {'bookingid': 311}, {'bookingid': 955}, {'bookingid': 696}, {'bookingid': 23}, {'bookingid': 587}, {'bookingid': 960}, {'bookingid': 573}, {'bookingid': 407}, {'bookingid': 1138}, {'bookingid': 875}, {'bookingid': 859}, {'bookingid': 345}, {'bookingid': 1151}, {'bookingid': 87}, {'bookingid': 342}, {'bookingid': 391}, {'bookingid': 682}, {'bookingid': 1025}, {'bookingid': 638}, {'bookingid': 406}, {'bookingid': 347}, {'bookingid': 489}, {'bookingid': 1166}, {'bookingid': 776}, {'bookingid': 106}, {'bookingid': 478}, {'bookingid': 333}, {'bookingid': 1065}, {'bookingid': 431}, {'bookingid': 872}, {'bookingid': 818}, {'bookingid': 644}, {'bookingid': 730}, {'bookingid': 64}, {'bookingid': 657}, {'bookingid': 769}, {'bookingid': 699}, {'bookingid': 160}, {'bookingid': 834}, {'bookingid': 1173}, {'bookingid': 1001}, {'bookingid': 1000}, {'bookingid': 703}, {'bookingid': 745}, {'bookingid': 901}, {'bookingid': 442}, {'bookingid': 715}, {'bookingid': 453}, {'bookingid': 1063}, {'bookingid': 354}, {'bookingid': 597}, {'bookingid': 271}, {'bookingid': 615}, {'bookingid': 829}, {'bookingid': 67}, {'bookingid': 738}, {'bookingid': 762}, {'bookingid': 180}, {'bookingid': 6}, {'bookingid': 185}, {'bookingid': 232}, {'bookingid': 1126}, {'bookingid': 563}, {'bookingid': 547}, {'bookingid': 997}, {'bookingid': 1074}, {'bookingid': 515}, {'bookingid': 1029}, {'bookingid': 768}, {'bookingid': 669}, {'bookingid': 31}, {'bookingid': 951}, {'bookingid': 891}, {'bookingid': 616}, {'bookingid': 956}, {'bookingid': 612}, {'bookingid': 141}, {'bookingid': 777}, {'bookingid': 117}, {'bookingid': 1168}, {'bookingid': 12}, {'bookingid': 882}, {'bookingid': 726}, {'bookingid': 179}, {'bookingid': 544}, {'bookingid': 558}, {'bookingid': 744}, {'bookingid': 794}, {'bookingid': 2}, {'bookingid': 13}, {'bookingid': 418}, {'bookingid': 470}, {'bookingid': 282}, {'bookingid': 524}, {'bookingid': 903}, {'bookingid': 206}, {'bookingid': 619}, {'bookingid': 1093}, {'bookingid': 519}, {'bookingid': 805}, {'bookingid': 244}, {'bookingid': 5}, {'bookingid': 771}, {'bookingid': 686}, {'bookingid': 918}, {'bookingid': 54}, {'bookingid': 1136}, {'bookingid': 1080}, {'bookingid': 449}, {'bookingid': 366}, {'bookingid': 375}, {'bookingid': 1193}, {'bookingid': 419}, {'bookingid': 306}, {'bookingid': 291}, {'bookingid': 264}, {'bookingid': 748}, {'bookingid': 53}, {'bookingid': 422}, {'bookingid': 579}, {'bookingid': 123}, {'bookingid': 162}, {'bookingid': 812}, {'bookingid': 937}, {'bookingid': 643}, {'bookingid': 1132}, {'bookingid': 985}, {'bookingid': 288}, {'bookingid': 186}, {'bookingid': 175}, {'bookingid': 355}, {'bookingid': 16}, {'bookingid': 873}, {'bookingid': 910}, {'bookingid': 109}, {'bookingid': 66}, {'bookingid': 988}, {'bookingid': 1113}, {'bookingid': 383}, {'bookingid': 761}, {'bookingid': 92}, {'bookingid': 1110}, {'bookingid': 992}, {'bookingid': 377}, {'bookingid': 913}, {'bookingid': 49}, {'bookingid': 39}, {'bookingid': 1087}, {'bookingid': 852}, {'bookingid': 724}, {'bookingid': 113}, {'bookingid': 1072}, {'bookingid': 734}, {'bookingid': 866}, {'bookingid': 1024}, {'bookingid': 438}, {'bookingid': 384}, {'bookingid': 255}, {'bookingid': 860}, {'bookingid': 1180}, {'bookingid': 1015}, {'bookingid': 1161}, {'bookingid': 1178}, {'bookingid': 177}, {'bookingid': 472}, {'bookingid': 89}, {'bookingid': 189}, {'bookingid': 1192}, {'bookingid': 37}, {'bookingid': 83}, {'bookingid': 496}, {'bookingid': 356}, {'bookingid': 661}, {'bookingid': 1162}, {'bookingid': 132}, {'bookingid': 84}, {'bookingid': 1009}, {'bookingid': 1057}, {'bookingid': 45}, {'bookingid': 502}, {'bookingid': 133}, {'bookingid': 801}, {'bookingid': 813}, {'bookingid': 348}, {'bookingid': 994}, {'bookingid': 238}, {'bookingid': 704}, {'bookingid': 293}, {'bookingid': 1039}, {'bookingid': 24}, {'bookingid': 1200}, {'bookingid': 885}, {'bookingid': 105}, {'bookingid': 710}, {'bookingid': 907}, {'bookingid': 528}, {'bookingid': 10}, {'bookingid': 722}, {'bookingid': 671}, {'bookingid': 102}, {'bookingid': 115}, {'bookingid': 486}, {'bookingid': 77}, {'bookingid': 1097}, {'bookingid': 340}, {'bookingid': 514}, {'bookingid': 416}, {'bookingid': 537}, {'bookingid': 606}, {'bookingid': 221}, {'bookingid': 629}, {'bookingid': 806}, {'bookingid': 654}, {'bookingid': 684}, {'bookingid': 257}, {'bookingid': 1052}, {'bookingid': 567}, {'bookingid': 835}, {'bookingid': 28}, {'bookingid': 531}, {'bookingid': 952}, {'bookingid': 964}, {'bookingid': 474}, {'bookingid': 878}, {'bookingid': 677}, {'bookingid': 27}, {'bookingid': 61}, {'bookingid': 1081}, {'bookingid': 353}, {'bookingid': 1125}, {'bookingid': 279}, {'bookingid': 651}, {'bookingid': 735}, {'bookingid': 404}, {'bookingid': 199}, {'bookingid': 410}, {'bookingid': 446}, {'bookingid': 224}, {'bookingid': 33}, {'bookingid': 725}, {'bookingid': 218}, {'bookingid': 182}, {'bookingid': 1186}, {'bookingid': 96}, {'bookingid': 780}, {'bookingid': 1167}, {'bookingid': 372}, {'bookingid': 439}, {'bookingid': 990}, {'bookingid': 468}, {'bookingid': 35}, {'bookingid': 56}, {'bookingid': 148}, {'bookingid': 411}, {'bookingid': 1195}, {'bookingid': 940}, {'bookingid': 864}, {'bookingid': 921}, {'bookingid': 1124}, {'bookingid': 1051}, {'bookingid': 784}, {'bookingid': 871}, {'bookingid': 17}, {'bookingid': 254}, {'bookingid': 925}, {'bookingid': 400}, {'bookingid': 920}, {'bookingid': 236}, {'bookingid': 679}, {'bookingid': 1090}, {'bookingid': 874}, {'bookingid': 22}, {'bookingid': 849}, {'bookingid': 1019}, {'bookingid': 195}, {'bookingid': 369}, {'bookingid': 800}, {'bookingid': 1056}, {'bookingid': 108}, {'bookingid': 1202}, {'bookingid': 11}, {'bookingid': 897}, {'bookingid': 919}, {'bookingid': 374}, {'bookingid': 786}, {'bookingid': 791}, {'bookingid': 60}, {'bookingid': 947}, {'bookingid': 712}, {'bookingid': 81}, {'bookingid': 1047}, {'bookingid': 522}, {'bookingid': 569}, {'bookingid': 308}, {'bookingid': 589}, {'bookingid': 608}, {'bookingid': 946}, {'bookingid': 552}, {'bookingid': 237}, {'bookingid': 808}, {'bookingid': 387}, {'bookingid': 144}, {'bookingid': 285}, {'bookingid': 1201}, {'bookingid': 491}, {'bookingid': 649}, {'bookingid': 659}, {'bookingid': 417}, {'bookingid': 868}, {'bookingid': 1099}, {'bookingid': 1037}, {'bookingid': 938}, {'bookingid': 846}, {'bookingid': 300}, {'bookingid': 1183}, {'bookingid': 58}, {'bookingid': 1038}, {'bookingid': 318}, {'bookingid': 78}, {'bookingid': 399}, {'bookingid': 188}, {'bookingid': 1010}, {'bookingid': 63}, {'bookingid': 1091}, {'bookingid': 251}, {'bookingid': 1109}, {'bookingid': 1121}, {'bookingid': 555}, {'bookingid': 847}, {'bookingid': 533}, {'bookingid': 120}, {'bookingid': 789}, {'bookingid': 906}, {'bookingid': 74}, {'bookingid': 1005}, {'bookingid': 70}, {'bookingid': 215}, {'bookingid': 1160}, {'bookingid': 611}, {'bookingid': 365}, {'bookingid': 755}, {'bookingid': 477}, {'bookingid': 763}, {'bookingid': 174}, {'bookingid': 833}, {'bookingid': 90}, {'bookingid': 694}, {'bookingid': 475}, {'bookingid': 350}, {'bookingid': 332}, {'bookingid': 591}, {'bookingid': 599}, {'bookingid': 424}, {'bookingid': 535}, {'bookingid': 892}, {'bookingid': 178}, {'bookingid': 95}, {'bookingid': 9}, {'bookingid': 751}, {'bookingid': 321}, {'bookingid': 707}, {'bookingid': 1177}, {'bookingid': 1107}, {'bookingid': 103}, {'bookingid': 727}, {'bookingid': 796}, {'bookingid': 1190}, {'bookingid': 80}, {'bookingid': 25}, {'bookingid': 757}, {'bookingid': 294}, {'bookingid': 290}, {'bookingid': 560}, {'bookingid': 137}, {'bookingid': 667}, {'bookingid': 46}, {'bookingid': 967}, {'bookingid': 38}, {'bookingid': 68}, {'bookingid': 154}, {'bookingid': 941}, {'bookingid': 656}, {'bookingid': 71}, {'bookingid': 430}, {'bookingid': 165}, {'bookingid': 508}, {'bookingid': 1036}, {'bookingid': 541}, {'bookingid': 832}, {'bookingid': 202}, {'bookingid': 495}, {'bookingid': 773}, {'bookingid': 1104}, {'bookingid': 1062}, {'bookingid': 662}, {'bookingid': 691}, {'bookingid': 256}, {'bookingid': 1069}, {'bookingid': 799}, {'bookingid': 243}, {'bookingid': 14}, {'bookingid': 583}, {'bookingid': 821}, {'bookingid': 143}, {'bookingid': 376}, {'bookingid': 816}, {'bookingid': 982}, {'bookingid': 948}, {'bookingid': 138}, {'bookingid': 280}, {'bookingid': 197}, {'bookingid': 1130}, {'bookingid': 841}, {'bookingid': 457}, {'bookingid': 665}, {'bookingid': 309}, {'bookingid': 716}, {'bookingid': 862}, {'bookingid': 971}, {'bookingid': 1149}, {'bookingid': 562}, {'bookingid': 1199}, {'bookingid': 945}, {'bookingid': 295}, {'bookingid': 931}, {'bookingid': 327}, {'bookingid': 273}, {'bookingid': 153}, {'bookingid': 111}, {'bookingid': 1184}, {'bookingid': 398}, {'bookingid': 998}, {'bookingid': 811}, {'bookingid': 1007}, {'bookingid': 405}, {'bookingid': 219}, {'bookingid': 334}, {'bookingid': 1118}, {'bookingid': 957}, {'bookingid': 1116}, {'bookingid': 261}, {'bookingid': 708}, {'bookingid': 610}, {'bookingid': 1045}, {'bookingid': 1191}, {'bookingid': 1053}, {'bookingid': 152}, {'bookingid': 586}, {'bookingid': 689}, {'bookingid': 787}, {'bookingid': 633}, {'bookingid': 230}, {'bookingid': 861}, {'bookingid': 385}, {'bookingid': 1156}, {'bookingid': 434}, {'bookingid': 504}, {'bookingid': 250}, {'bookingid': 888}, {'bookingid': 233}, {'bookingid': 516}, {'bookingid': 513}, {'bookingid': 529}, {'bookingid': 503}, {'bookingid': 140}, {'bookingid': 1033}, {'bookingid': 839}, {'bookingid': 926}, {'bookingid': 1059}, {'bookingid': 760}, {'bookingid': 732}, {'bookingid': 1076}, {'bookingid': 423}, {'bookingid': 663}, {'bookingid': 577}, {'bookingid': 156}, {'bookingid': 172}, {'bookingid': 239}, {'bookingid': 844}, {'bookingid': 650}, {'bookingid': 986}, {'bookingid': 720}, {'bookingid': 602}, {'bookingid': 1026}, {'bookingid': 304}, {'bookingid': 580}, {'bookingid': 485}, {'bookingid': 958}, {'bookingid': 129}, {'bookingid': 1142}, {'bookingid': 310}, {'bookingid': 7}, {'bookingid': 880}, {'bookingid': 645}, {'bookingid': 322}, {'bookingid': 1050}, {'bookingid': 43}, {'bookingid': 428}, {'bookingid': 171}, {'bookingid': 1006}, {'bookingid': 826}, {'bookingid': 1078}, {'bookingid': 119}, {'bookingid': 624}, {'bookingid': 845}, {'bookingid': 750}, {'bookingid': 570}, {'bookingid': 900}, {'bookingid': 1084}, {'bookingid': 497}, {'bookingid': 381}, {'bookingid': 797}, {'bookingid': 242}, {'bookingid': 928}, {'bookingid': 739}, {'bookingid': 976}, {'bookingid': 1153}, {'bookingid': 190}, {'bookingid': 55}, {'bookingid': 412}, {'bookingid': 492}, {'bookingid': 32}, {'bookingid': 743}, {'bookingid': 674}, {'bookingid': 510}, {'bookingid': 1040}, {'bookingid': 718}]</msg>
+<arg>${lista}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-09-19T17:53:01.059105" elapsed="0.001722"/>
+</kw>
+<return>
+<value>${lista}</value>
+<status status="PASS" start="2025-09-19T17:53:01.060992" elapsed="0.000095"/>
+</return>
+<msg time="2025-09-19T17:53:01.062070" level="INFO">${lista} = [{'bookingid': 260}, {'bookingid': 523}, {'bookingid': 742}, {'bookingid': 968}, {'bookingid': 72}, {'bookingid': 867}, {'bookingid': 262}, {'bookingid': 445}, {'bookingid': 319}, {'bookingid': 130}, ...</msg>
+<var>${lista}</var>
+<status status="PASS" start="2025-09-19T17:53:00.895164" elapsed="0.167043"/>
+</kw>
+<kw name="Should Not Be Empty" owner="BuiltIn">
+<msg time="2025-09-19T17:53:01.063221" level="INFO">Length is 835.</msg>
+<arg>${lista}</arg>
+<doc>Verifies that the given item is not empty.</doc>
+<status status="PASS" start="2025-09-19T17:53:01.062846" elapsed="0.000498"/>
+</kw>
+<status status="PASS" start="2025-09-19T17:53:00.894277" elapsed="0.169608"/>
+</test>
+<status status="PASS" start="2025-09-19T17:53:00.883861" elapsed="0.182140"/>
+</suite>
+<status status="PASS" start="2025-09-19T17:52:58.319312" elapsed="2.749127"/>
+</suite>
+<status status="PASS" start="2025-09-19T17:52:58.210704" elapsed="2.860180"/>
+</suite>
+<statistics>
+<total>
+<stat pass="10" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Testes" id="s1" pass="10" fail="0" skip="0">Testes</stat>
+<stat name="Reservas" id="s1-s1" pass="10" fail="0" skip="0">Testes.Reservas</stat>
+<stat name="Crud Reserva" id="s1-s1-s1" pass="9" fail="0" skip="0">Testes.Reservas.Crud Reserva</stat>
+<stat name="Listar Reservas" id="s1-s1-s2" pass="1" fail="0" skip="0">Testes.Reservas.Listar Reservas</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
