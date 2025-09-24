@@ -1,0 +1,11 @@
+{
+  "firstname": "Fernanda",
+  "lastname": "Silva",
+  "totalprice": 500,
+  "depositpaid": "sim",
+  "bookingdates": {
+    "checkin": "2025-10-10",
+    "checkout": "2025-10-15"
+  },
+  "additionalneeds": "Ar condicionado"
+}
