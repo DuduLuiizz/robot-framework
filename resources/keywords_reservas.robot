@@ -61,12 +61,12 @@ Obter Reserva Por ID
     RETURN    ${reserva}
 
 Atualizar Reserva
-    [Arguments]    ${id}    ${arquivo_json}
+    [Arguments]    ${id}    ${arquivo_json}    ${expected_status}=200
     ${dados}=    Load JSON From File    ${EXECDIR}/dados/reservas/${arquivo_json}
     ${headers}=    Create Dictionary    Content-Type=application/json    Cookie=token=${TOKEN}
-    ${resp}=    PUT On Session    restful    /booking/${id}    json=${dados}    headers=${headers}
-    Should Be Equal As Integers    ${resp.status_code}    200
-    Log    ${resp.json()}
+    ${resp}=    PUT On Session    restful    /booking/${id}    json=${dados}    headers=${headers}    expected_status=${expected_status}
+    Should Be Equal As Integers    ${resp.status_code}    ${expected_status}
+    Log    ${resp.text}
     RETURN    ${resp}
 
 
